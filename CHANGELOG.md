@@ -4,6 +4,10 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0051: handoff after Phase 5's first pass (2026-11-27)
+
+- **[docs/HANDOFF.md](docs/HANDOFF.md) is up to date:** the beta's state and what's left to publish it, the release scripts and CI in the code map, current test counts and disk, the session's working notes, and what comes after the beta (CI signing, the Microsoft Store, iPad).
+
 ### UGS-0050: a README for testers (2026-11-27)
 
 - **The README starts with the app:** its icon, a screenshot of the Library, a link to the beta, then how to install it on a Mac or Windows, what it does (with screenshots of a song and the Edit window) and a step-by-step Getting started. Running from source and the project's layout come last, under "For developers".

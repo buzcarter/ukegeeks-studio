@@ -4,7 +4,7 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0051**.
+The next free number is **UGS-0052**.
 
 ## Doing
 
@@ -35,6 +35,7 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 
 | ID | Repos | What | PR |
 |---|---|---|---|
+| UGS-0051 | studio | A new [HANDOFF.md](HANDOFF.md) for after Phase 5's first pass: where the beta stands and the owner's steps to publish it, the code map, tests and disk brought up to date, working notes (public info only, no pasteable placeholders, art and logo rules, away mode), what comes after the beta | this PR |
 | UGS-0050 | studio | The README for testers: the app icon, Download for macOS and Download for Windows buttons (the Scriptasaurus climbing out of a cardboard box with a down arrow; our own drawings, since Apple's and Microsoft's logos and installer art are theirs), a Library screenshot, then installing, what it does (with screenshots), Getting started; building from source comes last. Screenshots in `docs/images/`, 880px wide | #38, and the buttons' PR |
 | UGS-0046 | studio | Mac signing and notarization: `npm run release:mac` finds the Developer ID certificate, builds the universal app and `.dmg`, has Tauri sign (hardened runtime), notarize and staple the app, notarizes and staples the `.dmg`, then checks both (`codesign`, `spctl`: "Notarized Developer ID", `stapler`). The password stays in the keychain. One-time setup in [RELEASING.md](RELEASING.md); the first real run passed on 2026-11-27 | #35, #36 |
 | UGS-0047 | studio | Windows CI: a `windows-latest` job runs `cargo test` and builds an unsigned NSIS installer (`UkeGeeks Studio_<version>_x64-setup.exe`, about 3 MB), kept as the run's `ukegeeks-studio-windows` artifact. The Windows code (menus, paths, single-instance) compiled and its 19 tests passed on the first run, with no warnings | #34 |
