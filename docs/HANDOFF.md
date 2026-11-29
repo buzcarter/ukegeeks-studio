@@ -4,7 +4,7 @@ Written 2026-11-27 (evening), after Phase 5's first pass reached `main` (UGS-004
 
 ## Where things stand
 
-UkeGeeks Studio is a working Mac app with a Windows build, at version **0.2.0-beta.1**. Day to day it runs from source (`npm run dev`).
+UkeGeeks Studio is a working Mac app with a Windows build, at version **0.2.0-beta.2** (being released: UGS-0061; beta.1 is the published one until then). Day to day it runs from source (`npm run dev`).
 
 **The release, where it stands.** The first beta is out: [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1), a GitHub pre-release published 2026-11-27, with the signed, notarized universal `.dmg` (from `npm run release:mac` on `main`), the unsigned Windows `.exe` from `main`'s CI run, and [release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md) as its notes. The README's download buttons go to the Releases page. The steps are in [RELEASING.md](RELEASING.md) "Publishing a beta", for the next one.
 

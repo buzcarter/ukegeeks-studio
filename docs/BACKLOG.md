@@ -4,11 +4,11 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0061**.
+The next free number is **UGS-0062**.
 
 ## Doing
 
-Nothing right now.
+- **UGS-0061** (studio): the second beta, 0.2.0-beta.2: UGS-0052 to UGS-0060 for testers. This PR sets the version and writes the tester notes ([release-notes/v0.2.0-beta.2.md](release-notes/v0.2.0-beta.2.md)); the owner then builds (`npm run release:mac`, the `.exe` from CI) and creates the pre-release, as [RELEASING.md](RELEASING.md) "Publishing a beta" says.
 
 ## Next (in order; rearrange freely)
 

@@ -4,6 +4,11 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0061: the second beta, 0.2.0-beta.2 (2026-11-29)
+
+- **The version is 0.2.0-beta.2** (package.json, Cargo.toml, tauri.conf.json and both lock files), so the installers are `UkeGeeks Studio_0.2.0-beta.2_universal.dmg` and `UkeGeeks Studio_0.2.0-beta.2_x64-setup.exe`.
+- **Tester notes:** [docs/release-notes/v0.2.0-beta.2.md](docs/release-notes/v0.2.0-beta.2.md): the two changes testers will notice (songs fill the window; Studio no longer renames files), what's new, and what to try, Windows especially.
+
 ### UGS-0060: rename a song's file, and show it in Finder (2026-11-29)
 
 - **Right-click a song** (ChordPro or PDF, wherever it's listed): **Open**, **Rename File…** and **Show in Finder** (Explorer on Windows).
