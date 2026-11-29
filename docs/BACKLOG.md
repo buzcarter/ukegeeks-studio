@@ -4,11 +4,11 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0054**.
+The next free number is **UGS-0055**.
 
 ## Doing
 
-Nothing right now.
+- **UGS-0054** (editor, studio): editor 2.2.0 (branch `feature/ugs-0054_toolbar-popups-logo` in the editor's repo): toolbar menus open under their buttons (they had fixed positions, so 2.1.0's `toolbar` option left the menus after a hidden item pointing at nothing), and `toolbar: { logo: false }` leaves out the "Uke Geeks Song-a-Matic" title. Then Studio moves to 2.2.0 and hides the logo.
 
 ## Next (in order; rearrange freely)
 
