@@ -13,6 +13,9 @@ body {
 
 /* the wood strip and buttons are in wood.css */
 .listHeader {
+  /* above the sidebar and the search strip, so its shadow falls on them */
+  position: relative;
+  z-index: 20;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
