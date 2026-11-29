@@ -53,6 +53,10 @@
       if (text == null) throw `no such file: ${path}`;
       return text;
     },
+    // a PDF song's bytes (pdf.html): put a PDF's text in localStorage like a song's
+    async readFile(path) {
+      return new TextEncoder().encode(await fs.readTextFile(path));
+    },
     async writeTextFile(path, text, options = {}) {
       if (options.createNew && localStorage.getItem(LS + path) != null) throw `exists: ${path}`;
       log('write', path);
@@ -134,7 +138,7 @@
       // settings.rs fills in what an older settings file lacks
       const saved = read('fakesettings', {});
       return {
-        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true,
+        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true, pdfSongs: true,
         ...saved,
         songsheet: {
           hideChordEnclosures: true, sortAlphabetical: false, ignoreCommonChords: false, commonChords: 'A, B, C, D, E, F, G, Am', singleColumn: false, paper: 'screen',
@@ -155,6 +159,7 @@
     open_song_window: ({ path, url }) => { window.open(url, `song:${path}`); },
     open_edit_window: () => { window.open('edit-window.html', 'edit:1'); },
     show_songbook: ({ folder }) => emitTo('main', 'studio://show-songbook', folder),
+    library_open_pdf: ({ folder, filename }) => log('open in the PDF app', folder, filename),
     song_window_path: () => {},
   };
 

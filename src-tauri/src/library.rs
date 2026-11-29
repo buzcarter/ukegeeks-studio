@@ -239,6 +239,31 @@ pub fn library_reveal(state: State<LibraryState>, folder: String) -> Result<(), 
   platform::open(&folder).map_err(|err| format!("can't open the folder: {err}"))
 }
 
+/// A PDF song (UGS-0056): opens it in the system's PDF app (Preview, Acrobat, Edge…),
+/// to print it or read it there. Only a `.pdf` file directly in a Library songbook.
+#[tauri::command]
+pub fn library_open_pdf(state: State<LibraryState>, folder: String, filename: String) -> Result<(), String> {
+  if !state.has_songbook(&folder) {
+    return Err(format!("not in the Library: {folder}"));
+  }
+  if !is_pdf_name(&filename) {
+    return Err(format!("not a PDF in the songbook: {filename}"));
+  }
+  let path = Path::new(&folder).join(&filename);
+  if !path.is_file() {
+    return Err(format!("can't find {filename}"));
+  }
+  platform::open(&path.to_string_lossy()).map_err(|err| format!("can't open {filename}: {err}"))
+}
+
+/// A plain file name (no folders) ending in ".pdf", any case
+fn is_pdf_name(filename: &str) -> bool {
+  !filename.is_empty()
+    && !filename.contains(['/', '\\', '\0'])
+    && filename != ".."
+    && filename.to_lowercase().ends_with(".pdf")
+}
+
 /// Remembers the songbook (or Favorites, FAVORITES_SELECTED) selected in the
 /// sidebar, for the next launch.
 #[tauri::command]
@@ -269,5 +294,15 @@ mod tests {
   fn names_are_tidied() {
     assert_eq!(clean_name("", "/x/songs"), "songs");
     assert_eq!(clean_name(&"a".repeat(200), "/x").chars().count(), MAX_NAME);
+  }
+
+  #[test]
+  fn only_plain_pdf_names_open() {
+    assert!(super::is_pdf_name("Ain't She Sweet.pdf"));
+    assert!(super::is_pdf_name("LOUD.PDF"));
+    assert!(!super::is_pdf_name("song.cpm"));
+    assert!(!super::is_pdf_name("../secret.pdf"));
+    assert!(!super::is_pdf_name("sub\\x.pdf"));
+    assert!(!super::is_pdf_name(""));
   }
 }

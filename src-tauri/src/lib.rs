@@ -68,6 +68,7 @@ pub fn run() {
       library::library_select,
       library::library_change_folder,
       library::library_reveal,
+      library::library_open_pdf,
       favorites::favorites_get,
       favorites::favorites_star,
       favorites::favorites_rename,

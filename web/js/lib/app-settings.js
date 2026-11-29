@@ -22,6 +22,8 @@ let settings = {
   reopenLastSongbook: true,
   fileNaming: 'title-artist',
   renameWithTitle: true,
+  // PDF songsheets in songbooks too (UGS-0056)
+  pdfSongs: true,
   // how songs are shown: the editor's options, named as the editor names them (UGS-0053)
   songsheet: {
     hideChordEnclosures: true,

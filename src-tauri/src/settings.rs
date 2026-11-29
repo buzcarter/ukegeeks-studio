@@ -80,6 +80,8 @@ pub struct Settings {
   pub file_naming: String,
   /// rename a song's file when its title or artist changes
   pub rename_with_title: bool,
+  /// list PDF songsheets in songbooks too (shown as they are, not edited)
+  pub pdf_songs: bool,
   /// how songs are shown (the editor's options)
   pub songsheet: Songsheet,
 }
@@ -91,6 +93,7 @@ impl Default for Settings {
       reopen_last_songbook: true,
       file_naming: FILE_NAMINGS[0].into(),
       rename_with_title: true,
+      pdf_songs: true,
       songsheet: Songsheet::default(),
     }
   }

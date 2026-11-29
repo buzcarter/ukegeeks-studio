@@ -4,6 +4,13 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0056: songbooks of ChordPro and PDF songs (2026-11-29)
+
+- **PDF songsheets are songs too:** a songbook's `.pdf` files are listed with its ChordPro songs, in title order, with a "PDF" tag; also in All Songs, Favorites and search (by title and artist). Titles and artists come from the file name ("Title - Artist.pdf", as Settings names files).
+- **A PDF song opens in its own window,** as it is: the star, Open Songbook, and Open in PDF App (Preview, Acrobat…), which is also where File > Print… sends it. PDFs aren't edited, transposed or styled by Songsheet.
+- **Settings > Song files** has a `.pdf` box, on by default.
+- Later (on the backlog): pdf.js, for search inside PDFs and Android (UGS-0057); PDF songs in the songbook PDF (UGS-0058, Phase 4).
+
 ### UGS-0054: no Song-a-Matic title in song windows (2026-11-28)
 
 - **The song window's toolbar has no "Uke Geeks Song-a-Matic" title** at its right: the window is UkeGeeks Studio's.

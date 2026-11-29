@@ -170,7 +170,8 @@ pub fn send_to_main<S: serde::Serialize + Clone>(app: &AppHandle, query: &str, e
 /// Opens a song in its own window (`url` is the editor page, "editor.html?…"), or
 /// brings forward the window that already has `path`.
 pub fn open_song(app: &AppHandle, path: &str, url: &str) -> Result<(), String> {
-  if !url.starts_with("editor.html?") {
+  // a ChordPro song's editor, or a PDF song's page (UGS-0056)
+  if !url.starts_with("editor.html?") && !url.starts_with("pdf.html?") {
     return Err(format!("not a song page: {url}"));
   }
   let state = app.state::<WindowsState>();
@@ -205,7 +206,8 @@ pub fn open_song(app: &AppHandle, path: &str, url: &str) -> Result<(), String> {
 }
 
 /// The pages open songs through this: `path` is the song's file, `url` its editor
-/// page ("editor.html?folder=…&song=…" or "editor.html?file=…").
+/// page ("editor.html?folder=…&song=…" or "editor.html?file=…"), or for a PDF song
+/// "pdf.html?folder=…&song=…".
 #[tauri::command]
 pub fn open_song_window(app: AppHandle, path: String, url: String) -> Result<(), String> {
   open_song(&app, &path, &url)

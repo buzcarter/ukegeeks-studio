@@ -5,6 +5,7 @@
  */
 import { showStar, starLook } from '../lib/favorites.js';
 import { escapeHtml, escapeText } from '../lib/html.js';
+import { isPdf } from '../lib/pdf-songs.js';
 
 /**
  * One row's HTML.
@@ -27,6 +28,8 @@ export function songRow({ folder, filename, title, details = [], songbook, snipp
     + `<a href="#" ${where}${missing ? ' data-missing="1"' : ''}>`
     + `<span class="songTitle">${escapeHtml(title)}</span>`
     + (shownDetails ? ` <span class="songDetails">${shownDetails}</span>` : '')
+    // a PDF songsheet: shown as it is, not edited
+    + (isPdf(filename) ? ' <span class="songPdf" title="A PDF songsheet: it opens as it is, to read or print">PDF</span>' : '')
     + (songbook ? `<span class="songSongbook" title="${escapeText(folder)}">${escapeText(songbook)}</span>` : '')
     + (missing ? ' <span class="songMissing">not found</span>' : '')
     + (snippetHtml ? `<span class="songSnippet">${snippetHtml}</span>` : '')
