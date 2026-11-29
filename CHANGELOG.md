@@ -8,6 +8,7 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 - **The song list scrolls on its own:** the header, the sidebar and the search box stay where they are. The sidebar scrolls only when its songbooks don't fit.
 - **Stars are quieter:** a ☆ shows only while the pointer is on its song (or the star has the keyboard's focus); a ★ always shows. Both hang in the left margin, so song titles line up with the search box.
+- **Song windows lose the songbook bar** in the lower right: the window title already names the songbook. The wooden corner now shows only "Saved x.cpm in Beach Party", for a few seconds after a save.
 - **"Search all songs."** A search that finds nothing in a songbook or Favorites says so and offers to search every songbook: the link selects All Songs and runs the same search.
 
 ### UGS-0051: handoff after Phase 5's first pass (2026-11-27)

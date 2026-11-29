@@ -19,10 +19,10 @@
 <body>
   <div id="songEditor"></div>
 
-  <nav class="studioBar woodBar" aria-label="Song">
+  <!-- "Saved Beta.cpm in My Songs" for a few seconds after a save; hidden otherwise -->
+  <div id="songStatusBar" class="studioBar woodBar" hidden>
     <span id="songStatus" class="studioStatus" role="status"></span>
-    <span id="songPlace" class="studioPlace"></span>
-  </nav>
+  </div>
 
   <script src="vendor/song-formatter/song-formatter.bundle.js"></script>
   <script src="vendor/song-editor/js/ugsEditorPlus.min.js"></script>

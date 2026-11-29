@@ -53,7 +53,7 @@ onMenu('open-file', async () => {
 onMenu('new-song', () => newSong());
 
 /**
- * Where the song lives, for the corner bar and Save's message: its songbook's name
+ * Where the song lives, for the window title and Save's message: its songbook's name
  * from the Library (else the folder's name), or for a song on its own its folder's.
  */
 let placeName = '';
@@ -61,19 +61,21 @@ let placeName = '';
 let onPlaceChange = () => {};
 async function showPlace(folder, inSongbook) {
   placeName = inSongbook ? songbookName(await getLibrary(), folder) : folderName(folder);
-  const place = document.getElementById('songPlace');
-  place.textContent = `${inSongbook ? 'Songbook' : 'Folder'}: ${placeName}`;
-  place.title = folder;
   onPlaceChange();
 }
 
-/** A message in the corner bar for a few seconds: "Saved Beta.cpm in My Songs" */
+/** A message in the corner for a few seconds: "Saved Beta.cpm in My Songs" */
 let statusTimer;
 function showStatus(message) {
+  const bar = document.getElementById('songStatusBar');
   const status = document.getElementById('songStatus');
   status.textContent = message;
+  bar.hidden = false;
   clearTimeout(statusTimer);
-  statusTimer = setTimeout(() => { status.textContent = ''; }, 4000);
+  statusTimer = setTimeout(() => {
+    status.textContent = '';
+    bar.hidden = true;
+  }, 4000);
 }
 
 function showPageProblem(message) {
