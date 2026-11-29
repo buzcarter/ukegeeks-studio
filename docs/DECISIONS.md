@@ -20,7 +20,8 @@ Studio changes what the Song-a-Matic editor does only through its host API: `mou
 | `editMenu`, `setEditMenu()`, `openChordBuilder()` | 2.0.0 | The toolbar's Edit button is Studio's menu: Edit Song, Define Chords, Open Songbook, Favorite (UGS-0039) | Keep: it's the touch way into those commands |
 | `ugsEditorPlus.aceHelpHtml` (read only) | 2.0.0 | The Edit window's "?" help | Not needed if editing stays in the editor's own Fullscreen |
 | Songsheet options on `mount()`, `editor.setOptions()` | 2.1.0 | Settings > Songsheet, applied when a song opens and to open songs when Settings change (UGS-0053) | The same |
-| `toolbar: { options: false, help: false }` | 2.1.0 | No Options button (those settings are in Settings) and no "?" (its User Guide, Chord Finder and Reverse Chord Lookup are in the Help menu) (UGS-0053) | Decide per platform. With no menu bar, keep the "?" (or give Studio a help button) |
+| `toolbar: { options: false, help: false }` | 2.1.0 | No Options button (those settings are in Settings) and no "?" (its User Guide, Chord Finder and Reverse Chord Lookup are in the Help menu) (UGS-0053) | Decide per platform. With no menu bar, keep the "?" (or give Studio a help button). Since 2.2.0 the remaining menus open under their own buttons, whichever items are left out |
+| `toolbar: { logo: false }` | 2.2.0 | No "Uke Geeks Song-a-Matic" title at the toolbar's right: the window is Studio's (UGS-0054) | The same |
 
 **What Studio leans on that isn't a hook,** so a new editor version can break it quietly: `wood.css`, `dialog.css` and `edit-window.css` borrow the editor's look (its sprite image, `.ugsEditor-key`, `.ugsEditor-aceHelp`), and `editor.html` loads the editor's and Song Formatter's CSS by path from `web/vendor/`. Look at the Settings page, dialogs and the Edit window after each editor update.
 

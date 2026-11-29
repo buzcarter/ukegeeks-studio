@@ -4,6 +4,11 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0054: no Song-a-Matic title in song windows (2026-11-28)
+
+- **The song window's toolbar has no "Uke Geeks Song-a-Matic" title** at its right: the window is UkeGeeks Studio's.
+- **Editor 2.2.0:** its `toolbar: { logo: false }`, and its menus (Appearance, Transpose) open under their own buttons.
+
 ### UGS-0053: the editor's Options, in Settings (2026-11-28)
 
 - **Settings > Songsheet:** Page width (the window's, the new default, so a song fills its window with no paper edge; or US Letter or A4, as before), Hide chord brackets, One column (even when a song has `{column_break}`s), Sort chord diagrams A to Z, and No diagrams for common chords (with the list). They were the editor's Options menu, which every song window started afresh; now they're kept, and open songs redraw as soon as one changes.

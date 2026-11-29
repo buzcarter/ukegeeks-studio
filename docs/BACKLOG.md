@@ -8,7 +8,7 @@ The next free number is **UGS-0056**.
 
 ## Doing
 
-- **UGS-0054** (editor, studio): editor 2.2.0 (branch `feature/ugs-0054_toolbar-popups-logo` in the editor's repo): toolbar menus open under their buttons (they had fixed positions, so 2.1.0's `toolbar` option left the menus after a hidden item pointing at nothing), and `toolbar: { logo: false }` leaves out the "Uke Geeks Song-a-Matic" title. Then Studio moves to 2.2.0 and hides the logo.
+Nothing right now.
 
 ## Next (in order; rearrange freely)
 
@@ -36,6 +36,7 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 
 | ID | Repos | What | PR |
 |---|---|---|---|
+| UGS-0054 | editor, studio | Editor 2.2.0: toolbar menus open under their buttons (they had fixed positions, so with 2.1.0's `toolbar` option the menus after a hidden item pointed at nothing; the unused `.hasSongbookLink` positions are gone), and `toolbar: { logo: false }`. Studio moves to 2.2.0 and leaves out the "Uke Geeks Song-a-Matic" title | song-editor#36, this PR |
 | UGS-0053 | editor, studio | The editor's Options move to Settings. Editor 2.1.0 adds opt-in hooks: `editor.setOptions()`, a `singleColumn` option (ignore `{column_break}`) and `mount()`'s `toolbar` option; it also releases UGS-0042. Studio moves to 2.1.0, adds Settings > Songsheet (page width, the window's by default: no paper edge; hide chord brackets, one column, diagrams A to Z, no diagrams for common chords and their list; kept as `songsheet` in settings.json, named as the editor's options), applies it when a song opens and to open songs when it changes, and leaves out the toolbar's Options and "?" (its links move to the Help menu). [DECISIONS.md](DECISIONS.md) "Studio and the editor: hooks only" lists every hook Studio uses and what it means for iPad and Android | song-editor#35, this PR |
 | UGS-0052 | studio | Library polish: the song list scrolls on its own (the header, sidebar and search box stay put; the sidebar scrolls only when it overflows); a ☆ shows only while the pointer is on its song, a ★ always, both hanging in the left margin so titles line up with the search box; a search that finds nothing in a songbook or Favorites offers "Search all songs.", which selects All Songs and runs the same search; song windows lose the songbook bar in the lower right (the title names it), keeping only the few-second "Saved…" message | this PR |
 | UGS-0051 | studio | A new [HANDOFF.md](HANDOFF.md) for after Phase 5's first pass: the published beta and how to make the next one, the code map, tests and disk brought up to date, working notes (public info only, no pasteable placeholders, art and logo rules, away mode), what comes after the beta | this PR |

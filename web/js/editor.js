@@ -223,8 +223,9 @@ async function main() {
     song: song.body,
     // Settings > Songsheet: the editor's Options menu, which Studio leaves out (UGS-0053)
     ...getSettings().songsheet,
-    // ...and its "?" links, which are in the Help menu
-    toolbar: { options: false, help: false },
+    // ...its "?" links, which are in the Help menu, and its "Uke Geeks Song-a-Matic"
+    // title: the window is Studio's (editor 2.2.0)
+    toolbar: { options: false, help: false, logo: false },
     // the toolbar's Edit button: this menu, not the editor's Edit Song box
     editMenu: editMenu(),
     // typing (in the Edit window), Transpose, Reformat, the Chord Builder

@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@ukegeeks/ace-chordpro-extension": "1.0.0",
-    "@ukegeeks/song-editor": "2.1.0",
+    "@ukegeeks/song-editor": "2.2.0",
     "@ukegeeks/song-formatter": "1.0.0"
   },
   "devDependencies": {
