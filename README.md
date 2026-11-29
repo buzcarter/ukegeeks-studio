@@ -61,6 +61,7 @@ More to find:
 
 - **Search** (Cmd+F) looks through what's selected in the sidebar, by title, artist or lyrics: one songbook, Favorites, or **All Songs**.
 - **Favorites:** click the ☆ beside a song to star it; **Favorites**, at the top of the sidebar, lists the starred songs of every songbook.
+- **Right-click a song** to open it, rename its file, or show it in Finder. Studio never renames a file by itself, so several versions of a song (other keys, arrangements) can keep names of your own.
 - **Right-click a songbook** to rename it, show its folder, point it at another folder, or take it out of the Library (the folder and its songs stay on disk). A red **!** means its folder can't be found, for example on an unplugged drive.
 - **File > Open Recent** lists the last 10 songs.
 

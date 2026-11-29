@@ -243,25 +243,43 @@ pub fn library_reveal(state: State<LibraryState>, folder: String) -> Result<(), 
 /// to print it or read it there. Only a `.pdf` file directly in a Library songbook.
 #[tauri::command]
 pub fn library_open_pdf(state: State<LibraryState>, folder: String, filename: String) -> Result<(), String> {
-  if !state.has_songbook(&folder) {
-    return Err(format!("not in the Library: {folder}"));
-  }
   if !is_pdf_name(&filename) {
     return Err(format!("not a PDF in the songbook: {filename}"));
   }
-  let path = Path::new(&folder).join(&filename);
-  if !path.is_file() {
-    return Err(format!("can't find {filename}"));
-  }
+  let path = song_path(&state, &folder, &filename)?;
   platform::open(&path.to_string_lossy()).map_err(|err| format!("can't open {filename}: {err}"))
 }
 
-/// A plain file name (no folders) ending in ".pdf", any case
+/// A song's right-click > Show in Finder (UGS-0060): its file, selected in its folder.
+#[tauri::command]
+pub fn library_reveal_song(state: State<LibraryState>, folder: String, filename: String) -> Result<(), String> {
+  let path = song_path(&state, &folder, &filename)?;
+  platform::reveal(&path).map_err(|err| format!("can't show {filename}: {err}"))
+}
+
+/// A file directly in a Library songbook, that's there
+fn song_path(state: &State<LibraryState>, folder: &str, filename: &str) -> Result<std::path::PathBuf, String> {
+  if !state.has_songbook(folder) {
+    return Err(format!("not in the Library: {folder}"));
+  }
+  if !is_plain_name(filename) {
+    return Err(format!("not a file of the songbook: {filename}"));
+  }
+  let path = Path::new(folder).join(filename);
+  if !path.is_file() {
+    return Err(format!("can't find {filename}"));
+  }
+  Ok(path)
+}
+
+/// A plain file name: no folders, not "." or ".."
+fn is_plain_name(filename: &str) -> bool {
+  !filename.is_empty() && !filename.contains(['/', '\\', '\0']) && filename != "." && filename != ".."
+}
+
+/// A plain file name ending in ".pdf", any case
 fn is_pdf_name(filename: &str) -> bool {
-  !filename.is_empty()
-    && !filename.contains(['/', '\\', '\0'])
-    && filename != ".."
-    && filename.to_lowercase().ends_with(".pdf")
+  is_plain_name(filename) && filename.to_lowercase().ends_with(".pdf")
 }
 
 /// Remembers the songbook (or Favorites, FAVORITES_SELECTED) selected in the

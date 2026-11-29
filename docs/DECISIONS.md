@@ -8,7 +8,7 @@ Saving a song no longer renames its file when its title or artist changed, and t
 
 **Why:** the owner: a songbook may hold several versions of one song, in different keys or arrangements, under names of their own; Studio can't tell what a name is for, so it shouldn't change one. (This replaces "File names follow song titles", 2026-11-06, below: its "Name song files" setting still names new songs.)
 
-**How:** `write()` in `web/js/editor.js` always writes to the file as opened. `SongRepository.updateAs()` (write under a new name, never over another file, keep the extension) stays for a Rename File… of the player's own. An old `settings.json` with `renameWithTitle` loads as before; the key is dropped.
+**How:** `write()` in `web/js/editor.js` always writes to the file as opened. Renaming is the player's: right-click a song > Rename File… (UGS-0060), which renames the file in place (`fs.rename`), keeps its extension, refuses another file's name and moves its star. `SongRepository.updateAs()` is kept, unused for now. An old `settings.json` with `renameWithTitle` loads as before; the key is dropped.
 
 ## Studio and the editor: hooks only (2026-11-28, UGS-0053)
 

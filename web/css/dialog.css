@@ -88,3 +88,19 @@
   gap: 8px;
   margin-top: 14px;
 }
+
+/* Rename File: the name, then its extension, which stays */
+.fileNameRow {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.fileNameRow input {
+  flex: 1;
+}
+
+.fileNameExt {
+  color: #6b4a2a;
+  font-weight: normal;
+}
