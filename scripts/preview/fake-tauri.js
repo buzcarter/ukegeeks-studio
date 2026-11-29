@@ -138,7 +138,7 @@
       // settings.rs fills in what an older settings file lacks
       const saved = read('fakesettings', {});
       return {
-        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true, pdfSongs: true,
+        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', pdfSongs: true,
         ...saved,
         songsheet: {
           hideChordEnclosures: true, sortAlphabetical: false, ignoreCommonChords: false, commonChords: 'A, B, C, D, E, F, G, Am', singleColumn: false, paper: 'screen',

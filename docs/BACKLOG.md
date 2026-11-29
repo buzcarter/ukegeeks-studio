@@ -4,7 +4,7 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0059**.
+The next free number is **UGS-0060**.
 
 ## Doing
 
@@ -38,6 +38,7 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 
 | ID | Repos | What | PR |
 |---|---|---|---|
+| UGS-0059 | studio | Only the player renames song files: saving no longer renames a song's file when its title or artist changed, and Settings loses "Rename a song's file when its title or artist changes" (a songbook may hold versions of a song in other keys or arrangements under names of their own). New songs are still named by "Name song files". A Rename File… of the player's own is a later item | this PR |
 | UGS-0056 | studio | Songbooks of ChordPro and PDF songs (step 1 of 3; UGS-0057 and UGS-0058 are the rest). PDF songs are listed in songbooks, All Songs and Favorites with a "PDF" tag, merged in by title; their titles and artists come from the file name, read as Settings names files ("Title - Artist.pdf"); search finds them by title and artist. Opening one shows it in its own window (pdf.html) in the web view's own PDF viewer, with a bar to star it, show its songbook and open it in the system's PDF app (also File > Print…). Settings > Song files has a `.pdf` box (on by default). Not for PDFs: editing, transposing, Songsheet options, Open Recent, opening from Finder | this PR |
 | UGS-0054 | editor, studio | Editor 2.2.0: toolbar menus open under their buttons (they had fixed positions, so with 2.1.0's `toolbar` option the menus after a hidden item pointed at nothing; the unused `.hasSongbookLink` positions are gone), and `toolbar: { logo: false }`. Studio moves to 2.2.0 and leaves out the "Uke Geeks Song-a-Matic" title | song-editor#36, this PR |
 | UGS-0053 | editor, studio | The editor's Options move to Settings. Editor 2.1.0 adds opt-in hooks: `editor.setOptions()`, a `singleColumn` option (ignore `{column_break}`) and `mount()`'s `toolbar` option; it also releases UGS-0042. Studio moves to 2.1.0, adds Settings > Songsheet (page width, the window's by default: no paper edge; hide chord brackets, one column, diagrams A to Z, no diagrams for common chords and their list; kept as `songsheet` in settings.json, named as the editor's options), applies it when a song opens and to open songs when it changes, and leaves out the toolbar's Options and "?" (its links move to the Help menu). [DECISIONS.md](DECISIONS.md) "Studio and the editor: hooks only" lists every hook Studio uses and what it means for iPad and Android | song-editor#35, this PR |

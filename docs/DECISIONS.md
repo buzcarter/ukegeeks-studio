@@ -2,6 +2,14 @@
 
 Why the app is the way it is, so later work doesn't undo it by accident. Newest first. The plan itself is in [ROADMAP.md](ROADMAP.md).
 
+## Only the player renames song files (2026-11-29, UGS-0059)
+
+Saving a song no longer renames its file when its title or artist changed, and the setting for it ("Rename a song's file when its title or artist changes") is gone. A song's file keeps the name it has until the player renames it.
+
+**Why:** the owner: a songbook may hold several versions of one song, in different keys or arrangements, under names of their own; Studio can't tell what a name is for, so it shouldn't change one. (This replaces "File names follow song titles", 2026-11-06, below: its "Name song files" setting still names new songs.)
+
+**How:** `write()` in `web/js/editor.js` always writes to the file as opened. `SongRepository.updateAs()` (write under a new name, never over another file, keep the extension) stays for a Rename File… of the player's own. An old `settings.json` with `renameWithTitle` loads as before; the key is dropped.
+
 ## Studio and the editor: hooks only (2026-11-28, UGS-0053)
 
 Studio changes what the Song-a-Matic editor does only through its host API: `mount()`'s options and the functions it returns, all opt-in, so the Songbook and ukegeeks.org see no change. No CSS that hides the editor's parts, no reaching into its markup, no firing its internal `ugs:option` events, no writing to `ugsEditorPlus.options` or `ukeGeeks.settings` directly. When Studio needs something new, the editor gets a small additive hook first (a minor release), then Studio uses it.
@@ -142,7 +150,10 @@ A folder may hold `.txt` files that aren't songs; they show up with a title from
 
 Leaving a song with unsaved changes asks **Save & …** / **Discard Edits** / **Continue Editing**, the owner's wording. The first button says what comes next: Save & Close, Save & Quit, Save & Go Back, Save & Open, Save & Open Songbook, Save & Start New Song. It's the dialog plugin's native message with three custom buttons. Continue Editing is its cancel button, so Esc never throws edits away; the Mac shows the buttons as Save, Discard, Continue Editing. If saving fails, the app says so and stays on the song.
 
-### File names follow song titles (2026-11-06, task 0011)
+### File names follow song titles (2026-11-06, task 0011; renaming replaced 2026-11-29)
+
+**Since 2026-11-29 Studio doesn't rename files on save** (see "Only the player renames song files", above). What follows is how it was; "Name song files" still names new songs.
+
 
 - **Setting "Name song files":** "Title - Artist" (the Songbook's New Song, and the default), "Title", or "Artist - Title". Used by New Song and by renames.
 - **Rename only when the title or artist changed** while editing (compared with the song as opened or last saved), not on every save. Old files with other names, like the Songbook's `the_rose.cpm.txt`, keep them until their title changes. A setting turns renaming off.

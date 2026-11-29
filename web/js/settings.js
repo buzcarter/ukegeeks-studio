@@ -12,7 +12,6 @@ const typeBoxes = [...document.querySelectorAll('input[name="songType"]')];
 const reopenBox = document.getElementById('reopenLastSongbook');
 const pdfBox = document.getElementById('pdfSongs');
 const namingSelect = document.getElementById('fileNaming');
-const renameBox = document.getElementById('renameWithTitle');
 // Songsheet: each control's id is the editor option it sets
 const sheetBoxes = ['hideChordEnclosures', 'singleColumn', 'sortAlphabetical', 'ignoreCommonChords']
   .map((id) => document.getElementById(id));
@@ -31,7 +30,6 @@ function show(settings) {
   reopenBox.checked = settings.reopenLastSongbook;
   pdfBox.checked = settings.pdfSongs;
   namingSelect.value = settings.fileNaming;
-  renameBox.checked = settings.renameWithTitle;
   for (const box of sheetBoxes) box.checked = settings.songsheet[box.id];
   commonChordsInput.value = settings.songsheet.commonChords;
   commonChordsInput.disabled = !settings.songsheet.ignoreCommonChords;
@@ -52,7 +50,6 @@ async function save() {
       reopenLastSongbook: reopenBox.checked,
       pdfSongs: pdfBox.checked,
       fileNaming: namingSelect.value,
-      renameWithTitle: renameBox.checked,
       songsheet: {
         ...Object.fromEntries(sheetBoxes.map((box) => [box.id, box.checked])),
         commonChords: commonChordsInput.value,
@@ -68,7 +65,7 @@ async function save() {
 }
 
 // (the chord list saves when it's left or Return is pressed: its "change")
-for (const input of [...typeBoxes, pdfBox, reopenBox, namingSelect, renameBox, ...sheetBoxes, commonChordsInput, paperSelect]) {
+for (const input of [...typeBoxes, pdfBox, reopenBox, namingSelect, ...sheetBoxes, commonChordsInput, paperSelect]) {
   input.addEventListener('change', save);
 }
 show(await loadSettings());

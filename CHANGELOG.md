@@ -4,6 +4,10 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0059: Studio never renames a song's file (2026-11-29)
+
+- **Saving keeps the file's name,** even when the song's title or artist changed. A songbook can hold several versions of a song, in other keys or arrangements, under names you chose. Settings loses "Rename a song's file when its title or artist changes"; "Name song files" still names new songs.
+
 ### UGS-0056: songbooks of ChordPro and PDF songs (2026-11-29)
 
 - **PDF songsheets are songs too:** a songbook's `.pdf` files are listed with its ChordPro songs, in title order, with a "PDF" tag; also in All Songs, Favorites and search (by title and artist). Titles and artists come from the file name ("Title - Artist.pdf", as Settings names files).

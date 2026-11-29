@@ -30,9 +30,9 @@
  * The last two are only for a song of a songbook in the Library.
  */
 import { newSong } from './dialogs/new-song.js';
-import { getSettings, loadSettings, onSettingsChanged, SONG_EXTENSION, songFileBase } from './lib/app-settings.js';
+import { getSettings, loadSettings, onSettingsChanged, SONG_EXTENSION } from './lib/app-settings.js';
 import { EDIT_EVENTS, onWindowEvent, sendToPartner } from './lib/edit-window.js';
-import { getFavorites, isStarred, onFavoritesChanged, renameFavorite, starSong } from './lib/favorites.js';
+import { getFavorites, isStarred, onFavoritesChanged, starSong } from './lib/favorites.js';
 import { decodeEntities, escapeText } from './lib/html.js';
 import { findSongbook, getLibrary, onLibraryChanged, songbookName } from './lib/library.js';
 import { cancelQuit, onMenu, quitApp } from './lib/menu.js';
@@ -132,8 +132,8 @@ async function main() {
   }
   const { song, folder, songbook } = opened;
   await loadSettings(); // Settings' Songsheet options (a song on its own hasn't read them yet)
-  // the file can be renamed on save (Settings: rename when the title or artist changes)
-  let { filename, path } = opened;
+  // the file keeps its name: only the player renames files
+  const { filename, path } = opened;
   let named = { title: song.title, artist: song.artist };
 
   let savedText = null;
@@ -147,26 +147,14 @@ async function main() {
   if (songbook) onLibraryChanged(() => showPlace(folder, true));
 
   /**
-   * Writes the song. In a songbook, when its title or artist changed since it was
-   * opened or last saved, the file gets the name Settings says ("Title - Artist.cpm")
-   * and the page follows it. A song on its own keeps its name: the app may write only
-   * that file.
+   * Writes the song to its file. The file keeps its name whatever the title says:
+   * only the player renames files (a songbook may hold several versions of a song,
+   * in other keys or arrangements, under names of their own).
    */
   async function write(text) {
     const parsed = parseSong(text);
-    const retitled = parsed.title !== named.title || parsed.artist !== named.artist;
     if (!songbook) {
       await opened.write(text);
-    } else if (retitled && getSettings().renameWithTitle) {
-      const newName = await songbook.updateAs(filename, songFileBase(parsed.title, parsed.artist), text);
-      if (newName !== filename) {
-        renameFavorite(folder, filename, newName); // a starred song stays starred
-        filename = newName;
-        path = songbook.pathFor(newName);
-        history.replaceState(null, '', songbook.songUri(newName));
-        tellPath(path);
-        showEditMenu(); // Favorite's check mark is for the new name
-      }
     } else {
       await songbook.update(filename, text);
     }
