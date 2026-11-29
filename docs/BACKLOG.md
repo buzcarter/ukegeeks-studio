@@ -4,7 +4,7 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0055**.
+The next free number is **UGS-0056**.
 
 ## Doing
 
@@ -28,6 +28,7 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 - Set lists (after Favorites, UGS-0018): named lists of songs from any songbook, in an order of the player's own ("Tuesday jam", "Open mic"), in the sidebar under Favorites. `favorites.json` already keeps lists; this adds making, renaming and reordering them.
 - Phase 3: add a song from a pasted songsheet.
 - Phase 4: make the songbook (one PDF), and a Songbook menu with it.
+- **UGS-0055** (editor, studio; with Phase 4): paper size and orientation, portrait or landscape, as one setting for the on-screen sheet, Print and the songbook PDF. On screen it's two more of the editor's `paper` widths (landscape Letter and A4) and a choice in Settings > Songsheet. Printing is the real work: the print CSS has to ask for the orientation (`@page { size: landscape }`), and the Mac's WebKit and Windows' WebView2 need checking, so the screen never shows landscape while the printout comes out portrait. Until then, landscape is the Print dialog's choice.
 - Phase 5, after the first beta (UGS-0048): signing and notarizing in GitHub Actions (certificates as secrets) instead of on the owner's Mac; Windows signing (scope the Microsoft Store first, since the owner has done Microsoft's identity check; Azure Trusted Signing is the other route); Tauri's updater.
 - Phase 6: iPad, with toolbar buttons for what the menus do.
 
