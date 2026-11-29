@@ -4,11 +4,11 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0053**.
+The next free number is **UGS-0054**.
 
 ## Doing
 
-Nothing right now.
+- **UGS-0053** (editor, studio): the editor's Options move to Studio's Settings. Editor 2.1.0 (branch `feature/ugs-0053_host-options` in the editor's repo) adds the hooks, all opt-in: `editor.setOptions()` (change options while a song shows), a `singleColumn` option (ignore `{column_break}`), and `mount()`'s `toolbar` option (`{ options: false }` leaves out the Options button). It also releases UGS-0042's Transpose fix. Then Studio: a Songsheet section in Settings (hide chord brackets, sort diagrams alphabetically, ignore common chords and their list, one column), passed to each song window on mount and to open ones with `setOptions()`; the toolbar without Options; and a list in DECISIONS.md of each editor hook Studio uses and what it means for iPad and Android.
 
 ## Next (in order; rearrange freely)
 
