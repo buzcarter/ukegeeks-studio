@@ -24,6 +24,10 @@ const SHOW_SONG_LIST: &str = "show-song-list";
 const SETTINGS: &str = "settings";
 const HELP: &str = "help";
 const CHORDPRO_HELP: &str = "help-chordpro";
+// the song editor's "?" links, here instead (Studio leaves its "?" out: UGS-0053)
+const USER_GUIDE: &str = "help-user-guide";
+const CHORD_FINDER: &str = "help-chord-finder";
+const REVERSE_CHORD_LOOKUP: &str = "help-reverse-chord-lookup";
 
 fn about_item(app: &AppHandle) -> tauri::Result<PredefinedMenuItem<tauri::Wry>> {
   let about = AboutMetadata {
@@ -119,7 +123,11 @@ pub fn build_menu(app: &AppHandle, open_recent: &Submenu<tauri::Wry>) -> tauri::
     true,
     &[
       &MenuItem::with_id(app, HELP, "UkeGeeks Studio Help", true, None::<&str>)?,
+      &MenuItem::with_id(app, USER_GUIDE, "Song-a-Matic User Guide", true, None::<&str>)?,
       &MenuItem::with_id(app, CHORDPRO_HELP, "ChordPro Reference", true, None::<&str>)?,
+      &sep()?,
+      &MenuItem::with_id(app, CHORD_FINDER, "Chord Finder", true, None::<&str>)?,
+      &MenuItem::with_id(app, REVERSE_CHORD_LOOKUP, "Reverse Chord Lookup", true, None::<&str>)?,
     ],
   )?;
 
@@ -162,6 +170,9 @@ fn open_help(id: &str) {
   let url = match id {
     HELP => "https://ukegeeks.org",
     CHORDPRO_HELP => "https://www.chordpro.org/chordpro/chordpro-directives/",
+    USER_GUIDE => "https://ukegeeks.org/blog/users-guide/",
+    CHORD_FINDER => "https://ukegeeks.org/tools/chord-finder.htm",
+    REVERSE_CHORD_LOOKUP => "https://ukegeeks.org/tools/reverse-chord-finder.htm",
     _ => return,
   };
   if let Err(err) = platform::open(url) {
@@ -176,7 +187,7 @@ pub fn on_menu_event(app: &AppHandle, id: &str) {
   }
   match id {
     SETTINGS => settings::show_window(app),
-    HELP | CHORDPRO_HELP => open_help(id),
+    HELP | CHORDPRO_HELP | USER_GUIDE | CHORD_FINDER | REVERSE_CHORD_LOOKUP => open_help(id),
     QUIT => windows::request_quit(app),
     SHOW_SONG_LIST => {
       windows::show_main(app, "");

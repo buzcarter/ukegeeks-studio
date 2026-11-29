@@ -7,7 +7,7 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 ### UGS-0053: the editor's Options, in Settings (2026-11-28)
 
 - **Settings > Songsheet:** Hide chord brackets, One column (even when a song has `{column_break}`s), Sort chord diagrams A to Z, and No diagrams for common chords (with the list). They were the editor's Options menu, which every song window started afresh; now they're kept, and open songs redraw as soon as one changes.
-- **The song window's toolbar has no Options button.**
+- **The song window's toolbar has no Options button and no "?".** The "?" links are in the Help menu now: Song-a-Matic User Guide, Chord Finder and Reverse Chord Lookup (on ukegeeks.org), beside UkeGeeks Studio Help and ChordPro Reference.
 - **Editor 2.1.0:** its hooks for this (`setOptions()`, `singleColumn`, `toolbar`), and Transpose keeps text typed since the last Update (UGS-0042).
 - **[docs/DECISIONS.md](docs/DECISIONS.md) "Studio and the editor: hooks only":** Studio changes the editor only through its host API, and the list of hooks Studio uses, with what each means for iPad and Android.
 
