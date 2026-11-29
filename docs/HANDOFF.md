@@ -6,14 +6,9 @@ Written 2026-11-27 (evening), after Phase 5's first pass reached `main` (UGS-004
 
 UkeGeeks Studio is a working Mac app with a Windows build, at version **0.2.0-beta.1**. Day to day it runs from source (`npm run dev`).
 
-**The release, where it stands.** Everything for the first beta is on `main`; the owner hasn't published it yet. What's left is the owner's, in [RELEASING.md](RELEASING.md) "Publishing a beta":
+**The release, where it stands.** The first beta is out: [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1), a GitHub pre-release published 2026-11-27, with the signed, notarized universal `.dmg` (from `npm run release:mac` on `main`), the unsigned Windows `.exe` from `main`'s CI run, and [release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md) as its notes. The README's download buttons go to the Releases page. The steps are in [RELEASING.md](RELEASING.md) "Publishing a beta", for the next one.
 
-1. `npm run release:mac` on `main` (the signed, notarized universal `.dmg`). It has passed once, on 0.1.0 (2026-11-27): codesign, Gatekeeper "Notarized Developer ID", stapled tickets.
-2. The Windows `.exe` from the CI run of that commit on `main` (Artifacts > `ukegeeks-studio-windows`).
-3. Open the `.dmg` on another Mac or user account: no warning expected.
-4. `gh release create v0.2.0-beta.1 --prerelease …` with both files and `docs/release-notes/v0.2.0-beta.1.md` as the notes. The README's download buttons go to the Releases page, which is empty until then.
-
-So in a new session, first ask whether the beta is out, and how testers are getting on.
+So in a new session, first ask how testers are getting on and what they've reported.
 
 **The app:**
 
@@ -39,7 +34,7 @@ So in a new session, first ask whether the beta is out, and how testers are gett
 - **Installing (Phase 5):** a universal Mac `.dmg` (macOS 11 or later), signed with the owner's Developer ID and notarized, and an unsigned Windows NSIS `.exe` (SmartScreen: More info > Run anyway). The icon is the Maestro Saurus on a cream tile. Double-clicking a `.cpm` opens it in Studio; other ChordPro extensions list Studio under Open With.
 - **The README** is for testers first: icon, the owner's download buttons (the Scriptasaurus climbing out of a box, `docs/images/download-*.svg`, hand-drawn in Illustrator: edit them, don't regenerate them), screenshots, install steps, Getting started; developers last.
 
-**Next on the board** (BACKLOG.md): the beta itself (UGS-0048, the owner's steps above), then UGS-0019, a first-run welcome/tour, and UGS-0027, the editor's data-driven menus.
+**Next on the board** (BACKLOG.md): fixes from tester feedback, then UGS-0019, a first-run welcome/tour, and UGS-0027, the editor's data-driven menus.
 
 ## How the code is laid out
 
@@ -141,7 +136,7 @@ About 42 GB free on 2026-11-27, with `src-tauri/target/` at 5.1 GB (universal re
 - **Phase 3:** add a song from a pasted songsheet, using the editor's `ugsEditorPlus.reformat`.
 - **After the beta (Phase 5, Later):** signing and notarizing in GitHub Actions instead of on the owner's Mac; Windows signing. The owner has done Microsoft's identity check (likely a Partner Center account), so the **Microsoft Store** is worth scoping as the Windows route (MSIX signed by the Store, or a signed `.exe`/`.msi`; check the current rules first). Then Tauri's updater.
 - **Phase 6, iPad:** needs full Xcode (only the Command Line Tools are installed), `tauri ios init`, an App Store Connect record and TestFlight, and real app changes: no menu bar, folders through the document picker with saved access, one window. Scope it as its own items after the beta.
-- **The editor's UGS-0042** (`bugfix/ugs-0042_transpose-keeps-typing` in `~/Code/UkeGeeks/ugs-editor`, pushed, no PR yet): Transpose keeps typed text. After it merges: publish editor 2.0.1, then bump Studio, the Songbook and the site.
+- **The editor's UGS-0042** (Transpose keeps typed text) is merged (song-editor#34) but not released: it's under "Unreleased" in the editor's CHANGELOG, and npm `latest` is still 2.0.0. Next: publish editor 2.0.1, then bump Studio, the Songbook and the site.
 - **The editor is Buz's again** (2026-11-11; `~/Code/UkeGeeks/ugs-editor`). UGS-0034 gave the editor a host API, published as 2.0.0-beta.1. UGS-0033 prefixed the editor's class names (`ugsEditor-…`) and scoped its DOM lookups, published as 2.0.0-beta.4. UGS-0039's hooks came in beta.6. All of it is 2.0.0 since UkeGeeks 2026.12 (UGS-0040), which Studio and the Songbook use.
 
 ## From the code review (2026-11-11, UGS-0032)

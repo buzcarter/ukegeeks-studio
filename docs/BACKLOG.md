@@ -8,7 +8,7 @@ The next free number is **UGS-0052**.
 
 ## Doing
 
-- **UGS-0048** (studio): Phase 5, first beta for testers: v0.2.0-beta.1 as a GitHub pre-release with the signed `.dmg` and the unsigned `.exe`. This PR sets the version, writes the tester notes ([release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md)) and the publishing steps ([RELEASING.md](RELEASING.md)); the owner then builds, checks the `.dmg` on another Mac and creates the pre-release.
+Nothing right now.
 
 ## Next (in order; rearrange freely)
 
@@ -28,14 +28,15 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 - Set lists (after Favorites, UGS-0018): named lists of songs from any songbook, in an order of the player's own ("Tuesday jam", "Open mic"), in the sidebar under Favorites. `favorites.json` already keeps lists; this adds making, renaming and reordering them.
 - Phase 3: add a song from a pasted songsheet.
 - Phase 4: make the songbook (one PDF), and a Songbook menu with it.
-- Phase 5, after the first beta (UGS-0048): signing and notarizing in GitHub Actions (certificates as secrets) instead of on the owner's Mac; Windows signing (Azure Trusted Signing is the likely route); Tauri's updater.
+- Phase 5, after the first beta (UGS-0048): signing and notarizing in GitHub Actions (certificates as secrets) instead of on the owner's Mac; Windows signing (scope the Microsoft Store first, since the owner has done Microsoft's identity check; Azure Trusted Signing is the other route); Tauri's updater.
 - Phase 6: iPad, with toolbar buttons for what the menus do.
 
 ## Done
 
 | ID | Repos | What | PR |
 |---|---|---|---|
-| UGS-0051 | studio | A new [HANDOFF.md](HANDOFF.md) for after Phase 5's first pass: where the beta stands and the owner's steps to publish it, the code map, tests and disk brought up to date, working notes (public info only, no pasteable placeholders, art and logo rules, away mode), what comes after the beta | this PR |
+| UGS-0051 | studio | A new [HANDOFF.md](HANDOFF.md) for after Phase 5's first pass: the published beta and how to make the next one, the code map, tests and disk brought up to date, working notes (public info only, no pasteable placeholders, art and logo rules, away mode), what comes after the beta | this PR |
+| UGS-0048 | studio | Phase 5, the first beta for testers: version 0.2.0-beta.1, tester notes ([release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md)) and how to publish a beta ([RELEASING.md](RELEASING.md)); published by the owner on 2026-11-27 as the [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1) pre-release, with the signed `.dmg` and the unsigned `.exe` | #37 |
 | UGS-0050 | studio | The README for testers: the app icon, Download for macOS and Download for Windows buttons (the Scriptasaurus climbing out of a cardboard box with a down arrow; our own drawings, since Apple's and Microsoft's logos and installer art are theirs), a Library screenshot, then installing, what it does (with screenshots), Getting started; building from source comes last. Screenshots in `docs/images/`, 880px wide | #38, and the buttons' PR |
 | UGS-0046 | studio | Mac signing and notarization: `npm run release:mac` finds the Developer ID certificate, builds the universal app and `.dmg`, has Tauri sign (hardened runtime), notarize and staple the app, notarizes and staples the `.dmg`, then checks both (`codesign`, `spctl`: "Notarized Developer ID", `stapler`). The password stays in the keychain. One-time setup in [RELEASING.md](RELEASING.md); the first real run passed on 2026-11-27 | #35, #36 |
 | UGS-0047 | studio | Windows CI: a `windows-latest` job runs `cargo test` and builds an unsigned NSIS installer (`UkeGeeks Studio_<version>_x64-setup.exe`, about 3 MB), kept as the run's `ukegeeks-studio-windows` artifact. The Windows code (menus, paths, single-instance) compiled and its 19 tests passed on the first run, with no warnings | #34 |

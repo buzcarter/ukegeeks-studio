@@ -6,7 +6,7 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ### UGS-0051: handoff after Phase 5's first pass (2026-11-27)
 
-- **[docs/HANDOFF.md](docs/HANDOFF.md) is up to date:** the beta's state and what's left to publish it, the release scripts and CI in the code map, current test counts and disk, the session's working notes, and what comes after the beta (CI signing, the Microsoft Store, iPad).
+- **[docs/HANDOFF.md](docs/HANDOFF.md) is up to date:** the beta as published (and how to make the next one), the release scripts and CI in the code map, current test counts and disk, the session's working notes, and what comes after the beta (CI signing, the Microsoft Store, iPad).
 
 ### UGS-0050: a README for testers (2026-11-27)
 
@@ -18,6 +18,7 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 - **The version is 0.2.0-beta.1,** so the installers are `UkeGeeks Studio_0.2.0-beta.1_universal.dmg` and `UkeGeeks Studio_0.2.0-beta.1_x64-setup.exe`.
 - **Tester notes** for the pre-release: [docs/release-notes/v0.2.0-beta.1.md](docs/release-notes/v0.2.0-beta.1.md) (installing on each system, what to try, what's not there yet, where to report).
 - **[docs/RELEASING.md](docs/RELEASING.md) says how to publish a beta:** version, notes, the two installers, `gh release create --prerelease`.
+- **Published** by the owner on 2026-11-27 as the [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1) pre-release, with the signed `.dmg` and the unsigned `.exe`.
 - UGS-0046 is done: the first `npm run release:mac` signed and notarized the app and `.dmg`, and Gatekeeper accepted both ("Notarized Developer ID").
 
 ### UGS-0046: signing and notarizing for the Mac (2026-11-27)
