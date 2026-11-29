@@ -30,7 +30,7 @@
  * The last two are only for a song of a songbook in the Library.
  */
 import { newSong } from './dialogs/new-song.js';
-import { getSettings, loadSettings, SONG_EXTENSION, songFileBase } from './lib/app-settings.js';
+import { getSettings, loadSettings, onSettingsChanged, SONG_EXTENSION, songFileBase } from './lib/app-settings.js';
 import { EDIT_EVENTS, onWindowEvent, sendToPartner } from './lib/edit-window.js';
 import { getFavorites, isStarred, onFavoritesChanged, renameFavorite, starSong } from './lib/favorites.js';
 import { decodeEntities, escapeText } from './lib/html.js';
@@ -131,6 +131,7 @@ async function main() {
     return;
   }
   const { song, folder, songbook } = opened;
+  await loadSettings(); // Settings' Songsheet options (a song on its own hasn't read them yet)
   // the file can be renamed on save (Settings: rename when the title or artist changes)
   let { filename, path } = opened;
   let named = { title: song.title, artist: song.artist };
@@ -220,6 +221,9 @@ async function main() {
 
   const editor = ugsEditorPlus.songAmatic.mount(container, {
     song: song.body,
+    // Settings > Songsheet: the editor's Options menu, which Studio leaves out (UGS-0053)
+    ...getSettings().songsheet,
+    toolbar: { options: false },
     // the toolbar's Edit button: this menu, not the editor's Edit Song box
     editMenu: editMenu(),
     // typing (in the Edit window), Transpose, Reformat, the Chord Builder
@@ -264,6 +268,14 @@ async function main() {
   // Compare with the editor's own text as opened, not the file's: a text box turns
   // Windows line endings into "\n", so the two can differ untouched.
   savedText = editor.getSong();
+  // Settings changed: the song shows the new Songsheet options at once
+  let shownSheet = JSON.stringify(getSettings().songsheet);
+  onSettingsChanged((settings) => {
+    const sheet = JSON.stringify(settings.songsheet);
+    if (sheet === shownSheet) return; // another setting: nothing to redraw
+    shownSheet = sheet;
+    editor.setOptions(settings.songsheet);
+  });
   // (getSong() is Fullscreen's text while Fullscreen is open)
   const isDirty = () => editor.getSong() !== savedText;
 

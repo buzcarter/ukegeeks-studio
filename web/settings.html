@@ -29,6 +29,16 @@
     </fieldset>
 
     <fieldset>
+      <legend>Songsheet</legend>
+      <p class="hint">How songs show in their windows, and print.</p>
+      <label><input type="checkbox" id="hideChordEnclosures" /> Hide chord brackets <span class="note">show <code>Am</code>, not <code>[Am]</code>, in the lyrics</span></label>
+      <label><input type="checkbox" id="singleColumn" /> One column <span class="note">even when a song has <code>{column_break}</code>s</span></label>
+      <label><input type="checkbox" id="sortAlphabetical" /> Sort chord diagrams A to Z <span class="note">otherwise in the order the song plays them</span></label>
+      <label><input type="checkbox" id="ignoreCommonChords" /> No diagrams for common chords:</label>
+      <input type="text" id="commonChords" class="woodInput chordList" aria-label="Common chords" autocomplete="off" spellcheck="false" />
+    </fieldset>
+
+    <fieldset>
       <legend>When the app starts</legend>
       <label><input type="checkbox" id="reopenLastSongbook" /> Select the songbook I used last</label>
     </fieldset>
