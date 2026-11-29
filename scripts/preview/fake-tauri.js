@@ -130,9 +130,18 @@
       recent.songs = [song, ...recent.songs.filter((s) => !(s.folder === song.folder && s.filename === song.filename))];
       localStorage.setItem('fakerecent', JSON.stringify(recent));
     },
-    settings_get: () => read('fakesettings', {
-      songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true,
-    }),
+    settings_get: () => {
+      // settings.rs fills in what an older settings file lacks
+      const saved = read('fakesettings', {});
+      return {
+        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true,
+        ...saved,
+        songsheet: {
+          hideChordEnclosures: true, sortAlphabetical: false, ignoreCommonChords: false, commonChords: 'A, B, C, D, E, F, G, Am', singleColumn: false, paper: 'screen',
+          ...saved.songsheet,
+        },
+      };
+    },
     settings_set: ({ settings }) => {
       localStorage.setItem('fakesettings', JSON.stringify(settings));
       return settings;

@@ -13,6 +13,7 @@ A Tauri 2 desktop app (Mac first, then Windows, later iPad) for making ukulele s
 - **Before a commit:** `npm run lint` and `npm test`; after Rust changes, `cargo test` in `src-tauri/`. CI (`.github/workflows/ci.yml`) runs the same.
 - **Indentation:** 2 spaces, no tabs, in new code. Code copied unchanged from older UkeGeeks repos keeps its tabs: match the file.
 - **Markdown:** a blank line between paragraphs.
+- **The editor through hooks only:** Studio changes what `@ukegeeks/song-editor` does only with `mount()`'s options and the functions it returns; anything new is an additive hook in the editor first. No CSS hiding its parts, no reaching into its markup or internals. Every hook Studio uses, and what it means for iPad and Android, is listed in [docs/DECISIONS.md](docs/DECISIONS.md) "Studio and the editor: hooks only"; add to it.
 - **"Move, don't rewrite":** when bringing in existing UkeGeeks code (song parsing, the editor), keep it the same and change it in a separate step.
 - **No PHP** on this machine (only relevant to the Songbook repo).
 - **Mind the disk:** `src-tauri/target/` was 2.9 GB on 2026-11-11 (48 GB free then; it was down to 10 GB on 2026-11-07). Tauri's `src-tauri/target/` folder grows by several GB; say so before anything that builds a lot (release builds, extra Rust targets), and `cargo clean` when it's no longer needed.

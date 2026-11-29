@@ -50,3 +50,16 @@ label {
 .problem[hidden] {
   display: none;
 }
+
+/* Songsheet: the chords "No diagrams for common chords" leaves out */
+.chordList {
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  margin: 0 0 4px 24px;
+  padding: 4px 8px;
+  font: inherit;
+}
+
+.chordList:disabled {
+  opacity: 0.5;
+}

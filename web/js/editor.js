@@ -30,7 +30,7 @@
  * The last two are only for a song of a songbook in the Library.
  */
 import { newSong } from './dialogs/new-song.js';
-import { getSettings, loadSettings, SONG_EXTENSION, songFileBase } from './lib/app-settings.js';
+import { getSettings, loadSettings, onSettingsChanged, SONG_EXTENSION, songFileBase } from './lib/app-settings.js';
 import { EDIT_EVENTS, onWindowEvent, sendToPartner } from './lib/edit-window.js';
 import { getFavorites, isStarred, onFavoritesChanged, renameFavorite, starSong } from './lib/favorites.js';
 import { decodeEntities, escapeText } from './lib/html.js';
@@ -53,7 +53,7 @@ onMenu('open-file', async () => {
 onMenu('new-song', () => newSong());
 
 /**
- * Where the song lives, for the corner bar and Save's message: its songbook's name
+ * Where the song lives, for the window title and Save's message: its songbook's name
  * from the Library (else the folder's name), or for a song on its own its folder's.
  */
 let placeName = '';
@@ -61,19 +61,21 @@ let placeName = '';
 let onPlaceChange = () => {};
 async function showPlace(folder, inSongbook) {
   placeName = inSongbook ? songbookName(await getLibrary(), folder) : folderName(folder);
-  const place = document.getElementById('songPlace');
-  place.textContent = `${inSongbook ? 'Songbook' : 'Folder'}: ${placeName}`;
-  place.title = folder;
   onPlaceChange();
 }
 
-/** A message in the corner bar for a few seconds: "Saved Beta.cpm in My Songs" */
+/** A message in the corner for a few seconds: "Saved Beta.cpm in My Songs" */
 let statusTimer;
 function showStatus(message) {
+  const bar = document.getElementById('songStatusBar');
   const status = document.getElementById('songStatus');
   status.textContent = message;
+  bar.hidden = false;
   clearTimeout(statusTimer);
-  statusTimer = setTimeout(() => { status.textContent = ''; }, 4000);
+  statusTimer = setTimeout(() => {
+    status.textContent = '';
+    bar.hidden = true;
+  }, 4000);
 }
 
 function showPageProblem(message) {
@@ -129,6 +131,7 @@ async function main() {
     return;
   }
   const { song, folder, songbook } = opened;
+  await loadSettings(); // Settings' Songsheet options (a song on its own hasn't read them yet)
   // the file can be renamed on save (Settings: rename when the title or artist changes)
   let { filename, path } = opened;
   let named = { title: song.title, artist: song.artist };
@@ -218,6 +221,11 @@ async function main() {
 
   const editor = ugsEditorPlus.songAmatic.mount(container, {
     song: song.body,
+    // Settings > Songsheet: the editor's Options menu, which Studio leaves out (UGS-0053)
+    ...getSettings().songsheet,
+    // ...its "?" links, which are in the Help menu, and its "Uke Geeks Song-a-Matic"
+    // title: the window is Studio's (editor 2.2.0)
+    toolbar: { options: false, help: false, logo: false },
     // the toolbar's Edit button: this menu, not the editor's Edit Song box
     editMenu: editMenu(),
     // typing (in the Edit window), Transpose, Reformat, the Chord Builder
@@ -262,6 +270,14 @@ async function main() {
   // Compare with the editor's own text as opened, not the file's: a text box turns
   // Windows line endings into "\n", so the two can differ untouched.
   savedText = editor.getSong();
+  // Settings changed: the song shows the new Songsheet options at once
+  let shownSheet = JSON.stringify(getSettings().songsheet);
+  onSettingsChanged((settings) => {
+    const sheet = JSON.stringify(settings.songsheet);
+    if (sheet === shownSheet) return; // another setting: nothing to redraw
+    shownSheet = sheet;
+    editor.setOptions(settings.songsheet);
+  });
   // (getSong() is Fullscreen's text while Fullscreen is open)
   const isDirty = () => editor.getSong() !== savedText;
 

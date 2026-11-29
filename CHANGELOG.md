@@ -4,6 +4,29 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0054: no Song-a-Matic title in song windows (2026-11-28)
+
+- **The song window's toolbar has no "Uke Geeks Song-a-Matic" title** at its right: the window is UkeGeeks Studio's.
+- **Editor 2.2.0:** its `toolbar: { logo: false }`, and its menus (Appearance, Transpose) open under their own buttons.
+
+### UGS-0053: the editor's Options, in Settings (2026-11-28)
+
+- **Settings > Songsheet:** Page width (the window's, the new default, so a song fills its window with no paper edge; or US Letter or A4, as before), Hide chord brackets, One column (even when a song has `{column_break}`s), Sort chord diagrams A to Z, and No diagrams for common chords (with the list). They were the editor's Options menu, which every song window started afresh; now they're kept, and open songs redraw as soon as one changes.
+- **The song window's toolbar has no Options button and no "?".** The "?" links are in the Help menu now: Song-a-Matic User Guide, Chord Finder and Reverse Chord Lookup (on ukegeeks.org), beside UkeGeeks Studio Help and ChordPro Reference.
+- **Editor 2.1.0:** its hooks for this (`setOptions()`, `singleColumn`, `toolbar`), and Transpose keeps text typed since the last Update (UGS-0042).
+- **[docs/DECISIONS.md](docs/DECISIONS.md) "Studio and the editor: hooks only":** Studio changes the editor only through its host API, and the list of hooks Studio uses, with what each means for iPad and Android.
+
+### UGS-0052: Library polish (2026-11-28)
+
+- **The song list scrolls on its own:** the header, the sidebar and the search box stay where they are. The sidebar scrolls only when its songbooks don't fit.
+- **Stars are quieter:** a ☆ shows only while the pointer is on its song (or the star has the keyboard's focus); a ★ always shows. Both hang in the left margin, so song titles line up with the search box.
+- **Song windows lose the songbook bar** in the lower right: the window title already names the songbook. The wooden corner now shows only "Saved x.cpm in Beach Party", for a few seconds after a save.
+- **"Search all songs."** A search that finds nothing in a songbook or Favorites says so and offers to search every songbook: the link selects All Songs and runs the same search.
+
+### UGS-0051: handoff after Phase 5's first pass (2026-11-27)
+
+- **[docs/HANDOFF.md](docs/HANDOFF.md) is up to date:** the beta as published (and how to make the next one), the release scripts and CI in the code map, current test counts and disk, the session's working notes, and what comes after the beta (CI signing, the Microsoft Store, iPad).
+
 ### UGS-0050: a README for testers (2026-11-27)
 
 - **The README starts with the app:** its icon, a screenshot of the Library, a link to the beta, then how to install it on a Mac or Windows, what it does (with screenshots of a song and the Edit window) and a step-by-step Getting started. Running from source and the project's layout come last, under "For developers".
@@ -14,6 +37,7 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 - **The version is 0.2.0-beta.1,** so the installers are `UkeGeeks Studio_0.2.0-beta.1_universal.dmg` and `UkeGeeks Studio_0.2.0-beta.1_x64-setup.exe`.
 - **Tester notes** for the pre-release: [docs/release-notes/v0.2.0-beta.1.md](docs/release-notes/v0.2.0-beta.1.md) (installing on each system, what to try, what's not there yet, where to report).
 - **[docs/RELEASING.md](docs/RELEASING.md) says how to publish a beta:** version, notes, the two installers, `gh release create --prerelease`.
+- **Published** by the owner on 2026-11-27 as the [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1) pre-release, with the signed `.dmg` and the unsigned `.exe`.
 - UGS-0046 is done: the first `npm run release:mac` signed and notarized the app and `.dmg`, and Gatekeeper accepted both ("Notarized Developer ID").
 
 ### UGS-0046: signing and notarizing for the Mac (2026-11-27)

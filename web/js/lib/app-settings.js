@@ -22,6 +22,15 @@ let settings = {
   reopenLastSongbook: true,
   fileNaming: 'title-artist',
   renameWithTitle: true,
+  // how songs are shown: the editor's options, named as the editor names them (UGS-0053)
+  songsheet: {
+    hideChordEnclosures: true,
+    sortAlphabetical: false,
+    ignoreCommonChords: false,
+    commonChords: 'A, B, C, D, E, F, G, Am',
+    singleColumn: false,
+    paper: 'screen',
+  },
 };
 
 /**

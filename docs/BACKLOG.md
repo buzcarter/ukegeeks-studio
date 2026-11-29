@@ -4,11 +4,11 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0051**.
+The next free number is **UGS-0056**.
 
 ## Doing
 
-- **UGS-0048** (studio): Phase 5, first beta for testers: v0.2.0-beta.1 as a GitHub pre-release with the signed `.dmg` and the unsigned `.exe`. This PR sets the version, writes the tester notes ([release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md)) and the publishing steps ([RELEASING.md](RELEASING.md)); the owner then builds, checks the `.dmg` on another Mac and creates the pre-release.
+Nothing right now.
 
 ## Next (in order; rearrange freely)
 
@@ -28,13 +28,19 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 - Set lists (after Favorites, UGS-0018): named lists of songs from any songbook, in an order of the player's own ("Tuesday jam", "Open mic"), in the sidebar under Favorites. `favorites.json` already keeps lists; this adds making, renaming and reordering them.
 - Phase 3: add a song from a pasted songsheet.
 - Phase 4: make the songbook (one PDF), and a Songbook menu with it.
-- Phase 5, after the first beta (UGS-0048): signing and notarizing in GitHub Actions (certificates as secrets) instead of on the owner's Mac; Windows signing (Azure Trusted Signing is the likely route); Tauri's updater.
+- **UGS-0055** (editor, studio; with Phase 4): paper size and orientation, portrait or landscape, as one setting for the on-screen sheet, Print and the songbook PDF. On screen it's two more of the editor's `paper` widths (landscape Letter and A4) and a choice in Settings > Songsheet. Printing is the real work: the print CSS has to ask for the orientation (`@page { size: landscape }`), and the Mac's WebKit and Windows' WebView2 need checking, so the screen never shows landscape while the printout comes out portrait. Until then, landscape is the Print dialog's choice.
+- Phase 5, after the first beta (UGS-0048): signing and notarizing in GitHub Actions (certificates as secrets) instead of on the owner's Mac; Windows signing (scope the Microsoft Store first, since the owner has done Microsoft's identity check; Azure Trusted Signing is the other route); Tauri's updater.
 - Phase 6: iPad, with toolbar buttons for what the menus do.
 
 ## Done
 
 | ID | Repos | What | PR |
 |---|---|---|---|
+| UGS-0054 | editor, studio | Editor 2.2.0: toolbar menus open under their buttons (they had fixed positions, so with 2.1.0's `toolbar` option the menus after a hidden item pointed at nothing; the unused `.hasSongbookLink` positions are gone), and `toolbar: { logo: false }`. Studio moves to 2.2.0 and leaves out the "Uke Geeks Song-a-Matic" title | song-editor#36, this PR |
+| UGS-0053 | editor, studio | The editor's Options move to Settings. Editor 2.1.0 adds opt-in hooks: `editor.setOptions()`, a `singleColumn` option (ignore `{column_break}`) and `mount()`'s `toolbar` option; it also releases UGS-0042. Studio moves to 2.1.0, adds Settings > Songsheet (page width, the window's by default: no paper edge; hide chord brackets, one column, diagrams A to Z, no diagrams for common chords and their list; kept as `songsheet` in settings.json, named as the editor's options), applies it when a song opens and to open songs when it changes, and leaves out the toolbar's Options and "?" (its links move to the Help menu). [DECISIONS.md](DECISIONS.md) "Studio and the editor: hooks only" lists every hook Studio uses and what it means for iPad and Android | song-editor#35, this PR |
+| UGS-0052 | studio | Library polish: the song list scrolls on its own (the header, sidebar and search box stay put; the sidebar scrolls only when it overflows); a ☆ shows only while the pointer is on its song, a ★ always, both hanging in the left margin so titles line up with the search box; a search that finds nothing in a songbook or Favorites offers "Search all songs.", which selects All Songs and runs the same search; song windows lose the songbook bar in the lower right (the title names it), keeping only the few-second "Saved…" message | this PR |
+| UGS-0051 | studio | A new [HANDOFF.md](HANDOFF.md) for after Phase 5's first pass: the published beta and how to make the next one, the code map, tests and disk brought up to date, working notes (public info only, no pasteable placeholders, art and logo rules, away mode), what comes after the beta | this PR |
+| UGS-0048 | studio | Phase 5, the first beta for testers: version 0.2.0-beta.1, tester notes ([release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md)) and how to publish a beta ([RELEASING.md](RELEASING.md)); published by the owner on 2026-11-27 as the [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1) pre-release, with the signed `.dmg` and the unsigned `.exe` | #37 |
 | UGS-0050 | studio | The README for testers: the app icon, Download for macOS and Download for Windows buttons (the Scriptasaurus climbing out of a cardboard box with a down arrow; our own drawings, since Apple's and Microsoft's logos and installer art are theirs), a Library screenshot, then installing, what it does (with screenshots), Getting started; building from source comes last. Screenshots in `docs/images/`, 880px wide | #38, and the buttons' PR |
 | UGS-0046 | studio | Mac signing and notarization: `npm run release:mac` finds the Developer ID certificate, builds the universal app and `.dmg`, has Tauri sign (hardened runtime), notarize and staple the app, notarizes and staples the `.dmg`, then checks both (`codesign`, `spctl`: "Notarized Developer ID", `stapler`). The password stays in the keychain. One-time setup in [RELEASING.md](RELEASING.md); the first real run passed on 2026-11-27 | #35, #36 |
 | UGS-0047 | studio | Windows CI: a `windows-latest` job runs `cargo test` and builds an unsigned NSIS installer (`UkeGeeks Studio_<version>_x64-setup.exe`, about 3 MB), kept as the run's `ukegeeks-studio-windows` artifact. The Windows code (menus, paths, single-instance) compiled and its 19 tests passed on the first run, with no warnings | #34 |

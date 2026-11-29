@@ -1,18 +1,24 @@
-# Handoff: after the Library
+# Handoff: Phase 5, the first beta
 
-Written 2026-11-07 (late), after the Library work (tasks 0013, 0016, 0017, 0020–0022) reached `main`; refreshed from the handoff written after Phase 2.5. Read [CLAUDE.md](../CLAUDE.md) first (how the owner works), then [BACKLOG.md](BACKLOG.md) (what's next), [DECISIONS.md](DECISIONS.md) (why things are the way they are) and [ROADMAP.md](ROADMAP.md) (the phases). [CHANGELOG.md](../CHANGELOG.md) has every PR.
+Written 2026-11-27 (evening), after Phase 5's first pass reached `main` (UGS-0043 to UGS-0050: icon, Mac bundle, opening songs from Finder, Mac signing and notarization, a Windows build in CI, the beta's version and notes, the README for testers). It builds on the handoff written after the Library (2026-11-07). Read [CLAUDE.md](../CLAUDE.md) first (how the owner works), then [BACKLOG.md](BACKLOG.md) (what's next), [DECISIONS.md](DECISIONS.md) (why things are the way they are) and [ROADMAP.md](ROADMAP.md) (the phases). [CHANGELOG.md](../CHANGELOG.md) has every PR.
 
 ## Where things stand
 
-UkeGeeks Studio is a working Mac app, run from source with `npm run dev`. Nothing is released or bundled yet.
+UkeGeeks Studio is a working Mac app with a Windows build, at version **0.2.0-beta.1**. Day to day it runs from source (`npm run dev`).
+
+**The release, where it stands.** The first beta is out: [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1), a GitHub pre-release published 2026-11-27, with the signed, notarized universal `.dmg` (from `npm run release:mac` on `main`), the unsigned Windows `.exe` from `main`'s CI run, and [release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md) as its notes. The README's download buttons go to the Releases page. The steps are in [RELEASING.md](RELEASING.md) "Publishing a beta", for the next one.
+
+So in a new session, first ask how testers are getting on and what they've reported.
+
+**The app:**
 
 - **The Library (main window):**
   - A sidebar of songbooks: folders added with Add Songbook to Library… (Shift+Cmd+O, +, or the header's Add Songbook…), each with a name the player gives it (folders are often just "songs" or "cpm"). Kept in `library.json`.
   - Right-click a songbook: Open, New Song… (in that songbook), Rename… (or double-click), Open Folder, Change Folder…, Bundle all as PDF… (disabled until Phase 4) and Remove from Library (asks first; the folder stays on disk). All Songs, under Favorites, lists every song; a red "!" marks a songbook whose folder can't be read (UGS-0031).
   - The selected songbook's songs, sorted like the Songbook. It's selected again at launch.
-  - **Search** (Cmd+F, the box above the songs): what the sidebar has selected (the open songbook, Favorites, or All Songs = every songbook), by title, artist or lyrics (chords ignored). Results across songbooks show their songbook; all show a lyric line.
-  - **Favorites** (task 0018): a ☆ beside every song (and Favorite in a song window's Edit menu) stars it; Favorites, at the top of the sidebar, lists starred songs from every songbook. Kept in `favorites.json`, as lists, ready for set lists.
-- **Song windows:** each song opens in its own window (or comes forward if open). Its corner bar shows the songbook's name; the window title reads "Title - Artist (Songbook)". Close is the red button or Cmd+W. File > Open Recent lists the last 10 songs.
+  - **Search** (Cmd+F, the box above the songs): what the sidebar has selected (the open songbook, Favorites, or All Songs = every songbook), by title, artist or lyrics (chords ignored). Results across songbooks show their songbook; all show a lyric line. A search that finds nothing in a songbook or Favorites offers "Search all songs." (UGS-0052). The song list scrolls on its own; the sidebar and search box stay put.
+  - **Favorites** (task 0018): a ☆ beside every song (shown on hover; a ★ always, in the left margin) (and Favorite in a song window's Edit menu) stars it; Favorites, at the top of the sidebar, lists starred songs from every songbook. Kept in `favorites.json`, as lists, ready for set lists.
+- **Song windows:** each song opens in its own window (or comes forward if open). The window title reads "Title - Artist (Songbook)"; after a save, "Saved x.cpm in Beach Party" shows in the corner for a few seconds (UGS-0052). Close is the red button or Cmd+W. File > Open Recent lists the last 10 songs.
 - **On a Mac** the app stays running with no windows; the Dock icon brings back the Library.
 - **Songs:**
   - The Song-a-Matic editor (`@ukegeeks/song-editor`) shows a song; its toolbar's Edit is Studio's menu (UGS-0039): Edit Song, Define Chords (the Chord Builder), Open Songbook, Favorite. Edit Song opens the **Edit window**: the text in Ace, in a window of its own. The songsheet follows as you type, except mid-command (an open `[` or `{`).
@@ -21,11 +27,14 @@ UkeGeeks Studio is a working Mac app, run from source with `npm run dev`. Nothin
   - Print… (Cmd+P).
   - File names follow titles: saving a song whose title or artist changed renames its file, never over another.
 - **Unsaved changes:** "Edited" in the window title. Closing the window or quitting asks Save & … / Discard Edits / Continue Editing; Quit asks each song window in turn. Save says where it saved ("Saved x.cpm in Beach Party").
-- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch.
-- **Menus:** File, Edit, View, Window and Help, laid out per OS. The editor keeps its own controls.
+- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch; Songsheet: the editor's old Options menu (page width, the window's by default; chord brackets, one column, diagram order, common chords), applied to open songs as it changes (UGS-0053).
+- **Menus:** File, Edit, View, Window and Help, laid out per OS. The editor keeps its own controls, except Options (now Settings > Songsheet), "?" (its links are in Help) and its title; Studio changes the editor only through its hooks (DECISIONS.md "Studio and the editor: hooks only").
 - **Look:** the Song-a-Matic's faux-wood look on the app's own pages and dialogs (`web/css/wood.css`).
 
-Phase 2.5 is done, and so is the Library from the owner's user stories (DECISIONS.md, "The Library and song windows"), Favorites included. **Next on the board: task 0019, a first-run welcome/tour.** Set lists (Favorites' follow-up) are under Later.
+- **Installing (Phase 5):** a universal Mac `.dmg` (macOS 11 or later), signed with the owner's Developer ID and notarized, and an unsigned Windows NSIS `.exe` (SmartScreen: More info > Run anyway). The icon is the Maestro Saurus on a cream tile. Double-clicking a `.cpm` opens it in Studio; other ChordPro extensions list Studio under Open With.
+- **The README** is for testers first: icon, the owner's download buttons (the Scriptasaurus climbing out of a box, `docs/images/download-*.svg`, hand-drawn in Illustrator: edit them, don't regenerate them), screenshots, install steps, Getting started; developers last.
+
+**Next on the board** (BACKLOG.md): fixes from tester feedback, then UGS-0019, a first-run welcome/tour, and UGS-0027, the editor's data-driven menus.
 
 ## How the code is laid out
 
@@ -58,18 +67,20 @@ Reorganised on 2026-11-11 (UGS-0032). The pages are plain ES modules with no bun
 | `src-tauri/src/open_files.rs` | Songs opened from outside: `RunEvent::Opened` (Mac), the command line and a second launch (Windows, Linux, through tauri-plugin-single-instance). Each opens as `editor.html?file=`, with the file allowed in the fs scope. |
 | `src-tauri/src/paths.rs`, `platform.rs` | `same_path`, `folder_name`; opening a folder or web page with the OS. |
 | `src-tauri/capabilities/default.json`, `edit.json` | What the song list and song windows may do, and the Edit windows (events and their own title only). Each description says why each permission is there. |
-| `scripts/release-mac.js` | `npm run release:mac`: the signed, notarized Mac release; how-to and one-time setup in [RELEASING.md](RELEASING.md). |
+| `scripts/release-mac.js` | `npm run release:mac`: finds the Developer ID identity, reads the notary password from the keychain item `ukegeeks-studio-notary` (never a file), builds, has Tauri sign and notarize the app, notarizes and staples the `.dmg`, checks both. Adds `~/.cargo/bin` to the PATH when the shell lacks it. How-to and one-time setup in [RELEASING.md](RELEASING.md). |
+| `docs/release-notes/` | Each pre-release's notes for testers, used as `gh release create --notes-file`. |
+| `.github/workflows/ci.yml` | Lint and tests on Ubuntu; the `windows` job runs `cargo test` and builds the NSIS `.exe` as an artifact. |
 | `scripts/vendor.js` | Copies the @ukegeeks packages into `web/vendor/` (not committed). |
 | `scripts/icons/` | `npm run icons` (Mac only: Swift draws the SVG): `src-tauri/icons/` from `src-tauri/icons/source/maestro-saurus.svg`, a cream rounded square for the Mac, full-bleed for Windows. The results are committed. |
 | `scripts/preview/` | `npm run preview`: the pages in a browser with a fake Tauri. |
 
 ## How to test
 
-- **`npm test`:** `SongRepository` and the ChordPro parsing, search, and the pages' plain helpers (29 tests). `cargo test` in `src-tauri/` has the Library's, Favorites', the store's and the paths' (13).
+- **`npm test`:** `SongRepository` and the ChordPro parsing, search, and the pages' plain helpers (40 tests). `cargo test` in `src-tauri/` has the Library's, Favorites', the store's, the paths' and opening files' (19).
 - **`npm run lint`:** ESLint over the pages, tests and scripts. CI (`.github/workflows/ci.yml`) runs lint and both test suites on every PR.
 - **`npm run preview`:** serves `web/` on http://localhost:8765 with a stand-in for `window.__TAURI__` (`scripts/preview/fake-tauri.js`). Files live in localStorage, and dialogs answer from globals (`__nextOpen`, `__nextSave`, `__nextChoice`, …). Drive menu items with `__menu('save')`, and read what the page asked Tauri to do in `__log`. Open it in Claude Code's browser pane. The fake's header comment explains it all.
 - **The preview server reads `fake-tauri.js` once at start:** after changing it, stop and start the preview. Its seeded data lives in the browser's localStorage (`fakefs:…`, `fakelibrary`, …); clear a key to reseed it.
-- **The bundled app:** `npm run build:mac` (a release build for both Mac architectures: several minutes, and about 1.5 GB more in `src-tauri/target/`; the Intel target is installed since 2026-11-27). The `.app` and `.dmg` land in `src-tauri/target/universal-apple-darwin/release/bundle/`. Until UGS-0046 it's ad-hoc signed (`signingIdentity: "-"` in `tauri.conf.json`); Tauri skips notarizing when the `APPLE_*` variables aren't set. Launch the bundled binary the same way as the dev one (by PID, below). `qlmanage` on the `.app` hangs; check the icon with `iconutil -c iconset` instead.
+- **The bundled app:** `npm run build:mac` (a release build for both Mac architectures: several minutes, and about 1.5 GB more in `src-tauri/target/`; the Intel target is installed since 2026-11-27). The `.app` and `.dmg` land in `src-tauri/target/universal-apple-darwin/release/bundle/`. `build:mac` stays ad-hoc signed (`signingIdentity: "-"` in `tauri.conf.json`; Tauri skips notarizing without the `APPLE_*` variables); `release:mac` is the signed one, and only the owner can run it (the owner's certificate and keychain). Launch the bundled binary the same way as the dev one (by PID, below). `qlmanage` on the `.app` hangs; check the icon with `iconutil -c iconset` instead.
 - **The real app:** Claude Code's screen tools can't target a dev build's window, because it's a bare binary, not an `.app`. So test the pages with `npm run preview`, build and briefly launch the binary to catch startup errors, then ask the owner to try it, saying exactly what to click. Launch it as `./target/debug/ukegeeks-studio & pid=$!; sleep 6; kill $pid`. **Never `pkill` by name:** that also kills the owner's own `npm run dev`, which runs the same binary. Put the launch on a line of its own, not after `cd … && cargo build &&`: there `&` backgrounds the whole chain and `$!` is a subshell, not the app. The owner's `tauri dev` also rebuilds and restarts on Rust edits, so their running app may already have the branch's code.
 - **Port 8765 taken** (another chat's preview): the server reads `PORT`, so `PORT=8766 npm run preview` works.
 - **Commands for the owner:** the desktop app's `!` shell doesn't load their profile, so cargo isn't on its PATH. Give them `cd ~/Code/UkeGeeks/ugs-ukegeeks-studio && PATH="$HOME/.cargo/bin:$PATH" npm run dev`.
@@ -101,9 +112,14 @@ Reorganised on 2026-11-11 (UGS-0032). The pages are plain ES modules with no bun
 
 ## Disk
 
-About 10 GB free on 2026-11-07, with `src-tauri/target/` at 2.3 GB. Incremental dev builds take seconds. Say so before release builds or new Rust targets, and offer `cargo clean` in `src-tauri/` when space gets tight.
+About 42 GB free on 2026-11-27, with `src-tauri/target/` at 5.1 GB (universal release builds keep both architectures). Incremental dev builds take seconds. Say so before release builds or new Rust targets, and offer `cargo clean` in `src-tauri/` when space gets tight.
 
 ## Working notes from the last session
+
+- **Public repos, public info only** (the owner's rule): never commit passwords, app-specific passwords, private keys, `.p12`/`.p8` files or API keys. Keep the team ID, legal name and Apple ID email out of docs too (they're in every signed app, but not here); use example values like `you@example.com` and `ABCDE12345`. The owner keeps private release notes outside the repo; don't go looking for them.
+- **No angle-bracket placeholders in commands for the owner:** `<your Apple ID email>` got pasted literally into a keychain item. Use realistic example values and say what to replace. And `~` doesn't expand inside double quotes: write `"$HOME/…"`.
+- **Art from the owner:** strip Adobe's `<metadata>` (XMP, Content Credentials links) from SVGs before committing. Never use Apple's logo or installer art, the Windows logo, or a 2×2 red/green/blue/yellow grid; our own drawings in their spirit are fine.
+- **Away mode:** when the owner says they're away and to keep going, stack branches, push them and open PRs **based on `main`** (a PR based on another branch got merged into that branch after it had landed, and its commit missed `main`). Otherwise the owner pushes.
 
 - **Merges:** the owner sometimes pushes a finished branch straight to `main` instead of opening a PR (tasks 0016, 0017, 0022), and deletes branches after merging. So check `git fetch` and `gh pr list` before assuming what's merged, and cut each new branch from `origin/main`.
 - **PR numbers** in BACKLOG.md and CHANGELOG.md are a guess (the next number) until GitHub assigns one; fix them when they turn out different.
@@ -118,9 +134,9 @@ About 10 GB free on 2026-11-07, with `src-tauri/target/` at 2.3 GB. Incremental 
 - **Duplicate a songbook** (on the board under Later): the owner floated it with a "?"; confirm what's meant first. Copying needs somewhere the app may write.
 - **Not tried in the real app by the owner yet,** as far as this session knows: search, the songbook right-click menu, songbook names, staying open on a Mac, and Favorites. Ask how they went.
 - **Phase 3:** add a song from a pasted songsheet, using the editor's `ugsEditorPlus.reformat`.
-- **Phase 5 work that's already visible:**
-  - The app icon is in `src-tauri/icons/` (UGS-0043), but a bare dev binary isn't an `.app`, so Finder and dialogs show it only once the app is bundled (UGS-0044).
-  - Double-clicking a `.cpm` in Finder should open it, through a file association and the existing `editor.html?file=` page.
+- **After the beta (Phase 5, Later):** signing and notarizing in GitHub Actions instead of on the owner's Mac; Windows signing. The owner has done Microsoft's identity check (likely a Partner Center account), so the **Microsoft Store** is worth scoping as the Windows route (MSIX signed by the Store, or a signed `.exe`/`.msi`; check the current rules first). Then Tauri's updater.
+- **Phase 6, iPad:** needs full Xcode (only the Command Line Tools are installed), `tauri ios init`, an App Store Connect record and TestFlight, and real app changes: no menu bar, folders through the document picker with saved access, one window. Scope it as its own items after the beta.
+- **Editor 2.2.0** (2026-11-29, song-editor#36; 2.1.0 was #35) has UGS-0042's Transpose fix and the hooks for UGS-0053 and UGS-0054 (`setOptions()`, `singleColumn`, `toolbar`, menus under their buttons). Studio is on it; the Songbook and the site are still on 2.0.0: bump them and sync and deploy the site when convenient.
 - **The editor is Buz's again** (2026-11-11; `~/Code/UkeGeeks/ugs-editor`). UGS-0034 gave the editor a host API, published as 2.0.0-beta.1. UGS-0033 prefixed the editor's class names (`ugsEditor-…`) and scoped its DOM lookups, published as 2.0.0-beta.4. UGS-0039's hooks came in beta.6. All of it is 2.0.0 since UkeGeeks 2026.12 (UGS-0040), which Studio and the Songbook use.
 
 ## From the code review (2026-11-11, UGS-0032)

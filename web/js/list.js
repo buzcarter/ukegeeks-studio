@@ -645,7 +645,9 @@ async function runSearch({ quiet = false } = {}) {
   const quoted = `“${escapeText(query)}”`;
   showStatus(results.length
     ? `${results.length === 1 ? '1 song matches' : `${results.length} songs match`} ${quoted} in ${where}`
-    : `No songs in ${where} match ${quoted}.`);
+    : `No songs in ${where} match ${quoted}.`
+      // a songbook or Favorites found nothing: offer the same search of every songbook
+      + (view === ALL ? '' : ' <button type="button" class="linkBtn" data-action="search-all">Search all songs.</button>'));
   showRows(results.map(({ entry, snippet }) => ({
     folder: entry.folder,
     filename: entry.filename,
@@ -655,6 +657,18 @@ async function runSearch({ quiet = false } = {}) {
     snippetHtml: snippet ? markWords(snippet, query) : '',
   })));
 }
+
+/** "Search all songs." under a search that found nothing: All Songs, same search. */
+function searchAllSongs() {
+  setView(ALL);
+  showLibrary();
+  selectSongbook(ALL_SELECTED);
+  runSearch();
+}
+
+statusEl.addEventListener('click', (event) => {
+  if (event.target.closest('button[data-action="search-all"]')) searchAllSongs();
+});
 
 let searchTimer = null;
 searchEl.addEventListener('input', () => {

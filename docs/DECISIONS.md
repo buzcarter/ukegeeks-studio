@@ -2,6 +2,31 @@
 
 Why the app is the way it is, so later work doesn't undo it by accident. Newest first. The plan itself is in [ROADMAP.md](ROADMAP.md).
 
+## Studio and the editor: hooks only (2026-11-28, UGS-0053)
+
+Studio changes what the Song-a-Matic editor does only through its host API: `mount()`'s options and the functions it returns, all opt-in, so the Songbook and ukegeeks.org see no change. No CSS that hides the editor's parts, no reaching into its markup, no firing its internal `ugs:option` events, no writing to `ugsEditorPlus.options` or `ukeGeeks.settings` directly. When Studio needs something new, the editor gets a small additive hook first (a minor release), then Studio uses it.
+
+**Why:** an iPad and an Android version are coming. Those apps will mount the same editor with different choices (a touch toolbar may need items a Mac hides, and there's no menu bar to take them over). A choice made in `mount()` is one line per platform; a CSS or DOM workaround would have to be found and undone. The owner asked for this after a change to the editor's own toolbar (UGS-0039) had to be reverted.
+
+**Settings belong to the app.** Options that are about the player, not the song (page width, brackets, columns, diagram order, common chords) live in Settings (`settings.json`, `songsheet`), named as the editor names them, so they pass to `mount()` and `setOptions()` unchanged. Settings is a web page, so the iPad and Android apps can show the same page (from a gear button rather than Cmd+,). What's about one song (Transpose) stays in the toolbar. Appearance (font size, diagram size, theme) could move the same way later.
+
+**What Studio uses, and what it means away from the desktop.** Check here before using a new hook, and add it when you do.
+
+| Hook | Since | What Studio does with it | iPad / Android |
+|---|---|---|---|
+| `mount(container, { song })`, `getSong()`, `setSong(text, { render })` | 2.0.0 | Shows a song; the Edit window's text goes back with `setSong()` (UGS-0034, UGS-0039) | The same, though an iPad may edit in a panel rather than a second window |
+| `save` option, `editor.save()` | 2.0.0 | Writes the file; Cmd+S and Quit's "Save" call `save()` | The same; Save becomes a toolbar button |
+| `onChange` | 2.0.0 | The title's "Edited", and the Edit window follows | The same |
+| `editMenu`, `setEditMenu()`, `openChordBuilder()` | 2.0.0 | The toolbar's Edit button is Studio's menu: Edit Song, Define Chords, Open Songbook, Favorite (UGS-0039) | Keep: it's the touch way into those commands |
+| `ugsEditorPlus.aceHelpHtml` (read only) | 2.0.0 | The Edit window's "?" help | Not needed if editing stays in the editor's own Fullscreen |
+| Songsheet options on `mount()`, `editor.setOptions()` | 2.1.0 | Settings > Songsheet, applied when a song opens and to open songs when Settings change (UGS-0053) | The same |
+| `toolbar: { options: false, help: false }` | 2.1.0 | No Options button (those settings are in Settings) and no "?" (its User Guide, Chord Finder and Reverse Chord Lookup are in the Help menu) (UGS-0053) | Decide per platform. With no menu bar, keep the "?" (or give Studio a help button). Since 2.2.0 the remaining menus open under their own buttons, whichever items are left out |
+| `toolbar: { logo: false }` | 2.2.0 | No "Uke Geeks Song-a-Matic" title at the toolbar's right: the window is Studio's (UGS-0054) | The same |
+
+**What Studio leans on that isn't a hook,** so a new editor version can break it quietly: `wood.css`, `dialog.css` and `edit-window.css` borrow the editor's look (its sprite image, `.ugsEditor-key`, `.ugsEditor-aceHelp`), and `editor.html` loads the editor's and Song Formatter's CSS by path from `web/vendor/`. Look at the Settings page, dialogs and the Edit window after each editor update.
+
+This partly replaces "The editor keeps its own controls" (2026-11-06, below): the editor still keeps its controls, but a host can now leave some out and offer them itself.
+
 ## The Library and song windows (2026-11-07)
 
 The owner's user stories, which turned task 0013 ("more than one songbook at once") into a new shape for the app:
