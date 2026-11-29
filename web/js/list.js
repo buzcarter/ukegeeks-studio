@@ -515,6 +515,8 @@ async function renameSongFile(folder, filename, title) {
     return;
   }
   await renameFavorite(folder, filename, to); // a starred song stays starred
+  await invoke('recent_rename', { folder, from: filename, to }) // and Open Recent follows
+    .catch((err) => console.warn('[studio] recent_rename:', err));
   favorites = await getFavorites();
   resetSearchIndex();
   notifySongsChanged(folder, to); // this list, and others showing the songbook, read it again

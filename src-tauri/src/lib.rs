@@ -75,6 +75,7 @@ pub fn run() {
       favorites::favorites_star,
       favorites::favorites_rename,
       recent::recent_add_song,
+      recent::recent_rename,
       settings::settings_get,
       settings::settings_set,
     ])

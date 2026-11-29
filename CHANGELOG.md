@@ -7,7 +7,7 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 ### UGS-0060: rename a song's file, and show it in Finder (2026-11-29)
 
 - **Right-click a song** (ChordPro or PDF, wherever it's listed): **Open**, **Rename File…** and **Show in Finder** (Explorer on Windows).
-- **Rename File…** changes only the file's name, never the song inside it. The extension stays, so a song stays the same type; a name another file has is refused; a starred song stays starred. A song that's open in a window comes forward instead: close it, then rename. For PDF songs it's how to add an artist: "Happiness Is Calling - Morphonics.pdf".
+- **Rename File…** changes only the file's name, never the song inside it. The extension stays, so a song stays the same type; a name another file has is refused; a starred song stays starred, and File > Open Recent follows the new name. A song that's open in a window comes forward instead: close it, then rename. For PDF songs it's how to add an artist: "Happiness Is Calling - Morphonics.pdf".
 
 ### UGS-0059: Studio never renames a song's file (2026-11-29)
 

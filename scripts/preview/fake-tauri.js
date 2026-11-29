@@ -160,6 +160,7 @@
     open_edit_window: () => { window.open('edit-window.html', 'edit:1'); },
     show_songbook: ({ folder }) => emitTo('main', 'studio://show-songbook', folder),
     library_open_pdf: ({ folder, filename }) => log('open in the PDF app', folder, filename),
+    recent_rename: () => {},
     library_reveal_song: ({ folder, filename }) => log('show in Finder', folder, filename),
     song_window_show: () => false, // no song tab is checked for: the preview renames freely
     song_window_path: () => {},
