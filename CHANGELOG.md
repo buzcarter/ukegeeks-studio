@@ -4,6 +4,12 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0052: Library polish (2026-11-28)
+
+- **The song list scrolls on its own:** the header, the sidebar and the search box stay where they are. The sidebar scrolls only when its songbooks don't fit.
+- **Stars are quieter:** a ☆ shows only while the pointer is on its song (or the star has the keyboard's focus); a ★ always shows. Both hang in the left margin, so song titles line up with the search box.
+- **"Search all songs."** A search that finds nothing in a songbook or Favorites says so and offers to search every songbook: the link selects All Songs and runs the same search.
+
 ### UGS-0051: handoff after Phase 5's first pass (2026-11-27)
 
 - **[docs/HANDOFF.md](docs/HANDOFF.md) is up to date:** the beta as published (and how to make the next one), the release scripts and CI in the code map, current test counts and disk, the session's working notes, and what comes after the beta (CI signing, the Microsoft Store, iPad).

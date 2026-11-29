@@ -4,7 +4,7 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0052**.
+The next free number is **UGS-0053**.
 
 ## Doing
 
@@ -35,6 +35,7 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 
 | ID | Repos | What | PR |
 |---|---|---|---|
+| UGS-0052 | studio | Library polish: the song list scrolls on its own (the header, sidebar and search box stay put; the sidebar scrolls only when it overflows); a ☆ shows only while the pointer is on its song, a ★ always, both hanging in the left margin so titles line up with the search box; a search that finds nothing in a songbook or Favorites offers "Search all songs.", which selects All Songs and runs the same search | this PR |
 | UGS-0051 | studio | A new [HANDOFF.md](HANDOFF.md) for after Phase 5's first pass: the published beta and how to make the next one, the code map, tests and disk brought up to date, working notes (public info only, no pasteable placeholders, art and logo rules, away mode), what comes after the beta | this PR |
 | UGS-0048 | studio | Phase 5, the first beta for testers: version 0.2.0-beta.1, tester notes ([release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md)) and how to publish a beta ([RELEASING.md](RELEASING.md)); published by the owner on 2026-11-27 as the [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1) pre-release, with the signed `.dmg` and the unsigned `.exe` | #37 |
 | UGS-0050 | studio | The README for testers: the app icon, Download for macOS and Download for Windows buttons (the Scriptasaurus climbing out of a cardboard box with a down arrow; our own drawings, since Apple's and Microsoft's logos and installer art are theirs), a Library screenshot, then installing, what it does (with screenshots), Getting started; building from source comes last. Screenshots in `docs/images/`, 880px wide | #38, and the buttons' PR |
