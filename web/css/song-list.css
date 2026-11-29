@@ -279,21 +279,42 @@ main > * {
   border-bottom: 1px solid #e6e1d8;
 }
 
-/* a song: its ☆/★ (Favorites), then the link that opens it */
+/* the line under each song starts at its title, not under the star */
+.songList li.songRow {
+  border-bottom: 0;
+}
+
+.songRow a {
+  border-bottom: 1px solid #e6e1d8;
+}
+
+/*
+ * a song: its ☆/★ (Favorites), then the link that opens it. The star hangs in the
+ * margin to the left, so titles line up with the search box; a ☆ shows only while
+ * the pointer is on its row (or the star has the keyboard's focus), a ★ always.
+ */
 .songRow {
   display: flex;
   align-items: baseline;
+  margin-left: -26px;
 }
 
 .songStar {
   flex: 0 0 auto;
   width: 26px;
   padding: 8px 0;
+  opacity: 0;
   border: 0;
   background: none;
   color: #b9ad98;
   font: 17px/1 -apple-system, "Helvetica Neue", Arial, sans-serif;
   cursor: pointer;
+}
+
+.songRow:hover .songStar,
+.songStar:focus-visible,
+.songStar[aria-pressed="true"] {
+  opacity: 1;
 }
 
 .songStar:hover {
