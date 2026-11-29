@@ -76,10 +76,8 @@ pub struct Settings {
   pub song_extensions: Vec<String>,
   /// select the Library's last-used songbook when the app starts
   pub reopen_last_songbook: bool,
-  /// how new songs are named, and renamed: one of FILE_NAMINGS
+  /// how new songs are named: one of FILE_NAMINGS
   pub file_naming: String,
-  /// rename a song's file when its title or artist changes
-  pub rename_with_title: bool,
   /// list PDF songsheets in songbooks too (shown as they are, not edited)
   pub pdf_songs: bool,
   /// how songs are shown (the editor's options)
@@ -92,7 +90,6 @@ impl Default for Settings {
       song_extensions: vec![".cpm".into()],
       reopen_last_songbook: true,
       file_naming: FILE_NAMINGS[0].into(),
-      rename_with_title: true,
       pdf_songs: true,
       songsheet: Songsheet::default(),
     }
@@ -176,6 +173,8 @@ mod tests {
     let settings: Settings = serde_json::from_str(old).unwrap();
     assert!(!settings.reopen_last_songbook);
     assert_eq!(settings.songsheet, Songsheet::default());
+    // renameWithTitle (Studio no longer renames files itself) is read and dropped
+    assert!(!serde_json::to_string(&settings).unwrap().contains("renameWithTitle"));
   }
 
   #[test]

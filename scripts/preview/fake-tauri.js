@@ -138,7 +138,7 @@
       // settings.rs fills in what an older settings file lacks
       const saved = read('fakesettings', {});
       return {
-        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true, pdfSongs: true,
+        songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', pdfSongs: true,
         ...saved,
         songsheet: {
           hideChordEnclosures: true, sortAlphabetical: false, ignoreCommonChords: false, commonChords: 'A, B, C, D, E, F, G, Am', singleColumn: false, paper: 'screen',
@@ -160,6 +160,9 @@
     open_edit_window: () => { window.open('edit-window.html', 'edit:1'); },
     show_songbook: ({ folder }) => emitTo('main', 'studio://show-songbook', folder),
     library_open_pdf: ({ folder, filename }) => log('open in the PDF app', folder, filename),
+    recent_rename: () => {},
+    library_reveal_song: ({ folder, filename }) => log('show in Finder', folder, filename),
+    song_window_show: () => false, // no song tab is checked for: the preview renames freely
     song_window_path: () => {},
   };
 

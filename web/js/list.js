@@ -25,9 +25,12 @@
  * Reading songs takes a moment, so each show…() takes a turn number (`startShowing`)
  * and gives up if something else was shown meanwhile.
  */
+import { askFileName } from './dialogs/file-name.js';
 import { newSong } from './dialogs/new-song.js';
 import { ALL_EXTENSIONS, getSettings, loadSettings, onSettingsChanged, songExtensions } from './lib/app-settings.js';
-import { favoriteSongs, getFavorites, isStarred, onFavoritesChanged, starIsOn, starSong } from './lib/favorites.js';
+import {
+  favoriteSongs, getFavorites, isStarred, onFavoritesChanged, renameFavorite, starIsOn, starSong,
+} from './lib/favorites.js';
 import { escapeText } from './lib/html.js';
 import {
   addSongbook, ALL_SELECTED, changeSongbookFolder, FAVORITES_SELECTED, findSongbook, getLibrary, onLibraryChanged,
@@ -37,11 +40,13 @@ import { onMenu } from './lib/menu.js';
 import { parentName } from './lib/paths.js';
 import { makeEntry, markWords, searchSongs } from './lib/search.js';
 import {
-  checkAccess, getFolder, onSongsChanged, openSongbook, openSongbookSong, openSongFile, pickSongFile, setFolder,
+  checkAccess, getFolder, notifySongsChanged, onSongsChanged, openSongbook, openSongbookSong, openSongFile, pickSongFile,
+  setFolder,
 } from './lib/songbook.js';
 import { isPdf, pdfSongs, pdfTitle } from './lib/pdf-songs.js';
+import { nameTaken, newFileName, splitFileName } from './lib/rename-file.js';
 import { filenameToTitle, fixLeadingArticle, parseSong } from './lib/songs.js';
-import { errorMessage, onEvent, tauri } from './lib/tauri.js';
+import { errorMessage, invoke, onEvent, tauri } from './lib/tauri.js';
 import { showContextMenu } from './ui/context-menu.js';
 import { songRow, updateStars } from './ui/song-rows.js';
 
@@ -471,6 +476,77 @@ listEl.addEventListener('click', (event) => {
     return;
   }
   openSongbookSong(folder, filename);
+});
+
+// ---- A song's right-click menu: Open, Rename File…, Show in Finder (UGS-0060) ----
+
+/**
+ * Right-click > Rename File…: a new name for the song's file, which only the player
+ * gives (Studio never renames files itself). Its extension stays; it never replaces
+ * another file; a star follows it. Not while the song is open: its window would go on
+ * saving to the old name, so it comes forward and the player is asked to close it.
+ */
+async function renameSongFile(folder, filename, title) {
+  const repo = openSongbook(folder);
+  const from = repo.pathFor(filename);
+  const quoted = `“${escapeText(filename)}”`;
+  if (await invoke('song_window_show', { path: from }).catch(() => false)) {
+    showStatus(`${quoted} is open in its own window: close it, then rename the file.`, true);
+    return;
+  }
+  const { base, ext } = splitFileName(filename);
+  const typed = await askFileName({ base, ext, title });
+  if (typed == null) return;
+  const to = newFileName(typed, ext);
+  if (!to) {
+    showStatus(`${quoted} keeps its name: a file name needs letters or numbers, not just / \\ : * ? " < > |`, true);
+    return;
+  }
+  if (to === filename) return;
+  try {
+    const names = (await tauri().fs.readDir(folder)).map((entry) => entry.name);
+    if (nameTaken(names, filename, to)) {
+      showStatus(`${quoted} keeps its name: ${bold(songbookName(library, folder))} already has a file called “${escapeText(to)}”.`, true);
+      return;
+    }
+    await tauri().fs.rename(from, repo.pathFor(to));
+  } catch (err) {
+    showStatus(`Couldn't rename ${quoted}. (${escapeText(errorMessage(err))})`, true);
+    return;
+  }
+  await renameFavorite(folder, filename, to); // a starred song stays starred
+  await invoke('recent_rename', { folder, from: filename, to }) // and Open Recent follows
+    .catch((err) => console.warn('[studio] recent_rename:', err));
+  favorites = await getFavorites();
+  resetSearchIndex();
+  notifySongsChanged(folder, to); // this list, and others showing the songbook, read it again
+  refresh();
+}
+
+/** Right-click > Show in Finder: the song's file, selected in its folder. */
+async function revealSong(folder, filename) {
+  try {
+    await invoke('library_reveal_song', { folder, filename });
+  } catch (err) {
+    showError(err);
+  }
+}
+
+// Finder on a Mac, Explorer on Windows
+const fileManager = /Mac/.test(navigator.userAgent) ? 'Finder' : 'Explorer';
+
+listEl.addEventListener('contextmenu', (event) => {
+  const link = event.target.closest('a[data-filename]');
+  if (!link) return;
+  const { folder, filename } = link.dataset;
+  const gone = !!link.dataset.missing;
+  const title = link.querySelector('.songTitle')?.textContent || filename;
+  showContextMenu(event, [
+    { label: 'Open', action: () => openSongbookSong(folder, filename), disabled: gone },
+    null,
+    { label: 'Rename File…', action: () => renameSongFile(folder, filename, title), disabled: gone },
+    { label: `Show in ${fileManager}`, action: () => revealSong(folder, filename), disabled: gone },
+  ]);
 });
 
 // ---- The + menu and the app menu ----

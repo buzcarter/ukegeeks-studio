@@ -4,7 +4,7 @@ Written 2026-11-27 (evening), after Phase 5's first pass reached `main` (UGS-004
 
 ## Where things stand
 
-UkeGeeks Studio is a working Mac app with a Windows build, at version **0.2.0-beta.1**. Day to day it runs from source (`npm run dev`).
+UkeGeeks Studio is a working Mac app with a Windows build, at version **0.2.0-beta.2** (being released: UGS-0061; beta.1 is the published one until then). Day to day it runs from source (`npm run dev`).
 
 **The release, where it stands.** The first beta is out: [v0.2.0-beta.1](https://github.com/buzcarter/ukegeeks-studio/releases/tag/v0.2.0-beta.1), a GitHub pre-release published 2026-11-27, with the signed, notarized universal `.dmg` (from `npm run release:mac` on `main`), the unsigned Windows `.exe` from `main`'s CI run, and [release-notes/v0.2.0-beta.1.md](release-notes/v0.2.0-beta.1.md) as its notes. The README's download buttons go to the Releases page. The steps are in [RELEASING.md](RELEASING.md) "Publishing a beta", for the next one.
 
@@ -18,6 +18,7 @@ So in a new session, first ask how testers are getting on and what they've repor
   - The selected songbook's songs, sorted like the Songbook. It's selected again at launch.
   - **Search** (Cmd+F, the box above the songs): what the sidebar has selected (the open songbook, Favorites, or All Songs = every songbook), by title, artist or lyrics (chords ignored). Results across songbooks show their songbook; all show a lyric line. A search that finds nothing in a songbook or Favorites offers "Search all songs." (UGS-0052). The song list scrolls on its own; the sidebar and search box stay put.
   - **Favorites** (task 0018): a ☆ beside every song (shown on hover; a ★ always, in the left margin) (and Favorite in a song window's Edit menu) stars it; Favorites, at the top of the sidebar, lists starred songs from every songbook. Kept in `favorites.json`, as lists, ready for set lists.
+- **Right-click a song** (UGS-0060): Open, Rename File… (`web/js/lib/rename-file.js`, `dialogs/file-name.js`; refused while the song's window is open: `song_window_show`) and Show in Finder (`library_reveal_song`, `platform::reveal`).
 - **PDF songs** (UGS-0056): a songbook's `.pdf` files are listed with its songs ("PDF" tag), starred and searched by title and artist (from the file name), and open in their own window (`pdf.html`, the web view's PDF viewer, from a `blob:` URL; `fs:allow-read-file`, CSP `frame-src blob:`) with Open in PDF App (`library_open_pdf`). Settings > Song files turns them off. Checked by the owner in the real app on a Mac (2026-11-29, a songbook of 23 PDFs); not yet on Windows, where Edge's viewer may show the blob's random name in its toolbar. pdf.js (UGS-0057) and the songbook PDF (UGS-0058) are later.
 - **Song windows:** each song opens in its own window (or comes forward if open). The window title reads "Title - Artist (Songbook)"; after a save, "Saved x.cpm in Beach Party" shows in the corner for a few seconds (UGS-0052). Close is the red button or Cmd+W. File > Open Recent lists the last 10 songs.
 - **On a Mac** the app stays running with no windows; the Dock icon brings back the Library.
@@ -28,7 +29,7 @@ So in a new session, first ask how testers are getting on and what they've repor
   - Print… (Cmd+P).
   - File names follow titles: saving a song whose title or artist changed renames its file, never over another.
 - **Unsaved changes:** "Edited" in the window title. Closing the window or quitting asks Save & … / Discard Edits / Continue Editing; Quit asks each song window in turn. Save says where it saved ("Saved x.cpm in Beach Party").
-- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch; Songsheet: the editor's old Options menu (page width, the window's by default; chord brackets, one column, diagram order, common chords), applied to open songs as it changes (UGS-0053).
+- **Settings** (Cmd+,): which song file types to list, how new song files are named (Studio never renames a file itself, UGS-0059), selecting the last songbook at launch; Songsheet: the editor's old Options menu (page width, the window's by default; chord brackets, one column, diagram order, common chords), applied to open songs as it changes (UGS-0053).
 - **Menus:** File, Edit, View, Window and Help, laid out per OS. The editor keeps its own controls, except Options (now Settings > Songsheet), "?" (its links are in Help) and its title; Studio changes the editor only through its hooks (DECISIONS.md "Studio and the editor: hooks only").
 - **Look:** the Song-a-Matic's faux-wood look on the app's own pages and dialogs (`web/css/wood.css`).
 

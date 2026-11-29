@@ -4,6 +4,20 @@ What changed in UkeGeeks Studio, newest first, one entry per pull request. The a
 
 ## Unreleased
 
+### UGS-0061: the second beta, 0.2.0-beta.2 (2026-11-29)
+
+- **The version is 0.2.0-beta.2** (package.json, Cargo.toml, tauri.conf.json and both lock files), so the installers are `UkeGeeks Studio_0.2.0-beta.2_universal.dmg` and `UkeGeeks Studio_0.2.0-beta.2_x64-setup.exe`.
+- **Tester notes:** [docs/release-notes/v0.2.0-beta.2.md](docs/release-notes/v0.2.0-beta.2.md): the two changes testers will notice (songs fill the window; Studio no longer renames files), what's new, and what to try, Windows especially.
+
+### UGS-0060: rename a song's file, and show it in Finder (2026-11-29)
+
+- **Right-click a song** (ChordPro or PDF, wherever it's listed): **Open**, **Rename File…** and **Show in Finder** (Explorer on Windows).
+- **Rename File…** changes only the file's name, never the song inside it. The extension stays, so a song stays the same type; a name another file has is refused; a starred song stays starred, and File > Open Recent follows the new name. A song that's open in a window comes forward instead: close it, then rename. For PDF songs it's how to add an artist: "Happiness Is Calling - Morphonics.pdf".
+
+### UGS-0059: Studio never renames a song's file (2026-11-29)
+
+- **Saving keeps the file's name,** even when the song's title or artist changed. A songbook can hold several versions of a song, in other keys or arrangements, under names you chose. Settings loses "Rename a song's file when its title or artist changes"; "Name song files" still names new songs.
+
 ### UGS-0056: songbooks of ChordPro and PDF songs (2026-11-29)
 
 - **PDF songsheets are songs too:** a songbook's `.pdf` files are listed with its ChordPro songs, in title order, with a "PDF" tag; also in All Songs, Favorites and search (by title and artist). Titles and artists come from the file name ("Title - Artist.pdf", as Settings names files).

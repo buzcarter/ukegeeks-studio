@@ -205,6 +205,24 @@ pub fn open_song(app: &AppHandle, path: &str, url: &str) -> Result<(), String> {
   Ok(())
 }
 
+/// Is this song's file open in a song window? If so it comes forward and the answer is
+/// true: renaming a song (UGS-0060) waits until its window is closed.
+#[tauri::command]
+pub fn song_window_show(app: AppHandle, path: String) -> bool {
+  let state = app.state::<WindowsState>();
+  let open = {
+    let songs = state.songs.lock().unwrap();
+    songs.iter().find(|(_, p)| same_path(p, &path)).map(|(label, _)| label.clone())
+  };
+  match open.and_then(|label| app.get_webview_window(&label)) {
+    Some(window) => {
+      bring_forward(&window);
+      true
+    }
+    None => false,
+  }
+}
+
 /// The pages open songs through this: `path` is the song's file, `url` its editor
 /// page ("editor.html?folder=…&song=…" or "editor.html?file=…"), or for a PDF song
 /// "pdf.html?folder=…&song=…".

@@ -69,10 +69,13 @@ pub fn run() {
       library::library_change_folder,
       library::library_reveal,
       library::library_open_pdf,
+      library::library_reveal_song,
+      windows::song_window_show,
       favorites::favorites_get,
       favorites::favorites_star,
       favorites::favorites_rename,
       recent::recent_add_song,
+      recent::recent_rename,
       settings::settings_get,
       settings::settings_set,
     ])

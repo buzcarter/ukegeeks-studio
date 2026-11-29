@@ -224,9 +224,55 @@ pub fn recent_add_song(
   Ok(())
 }
 
+/// A songbook song's file was renamed (right-click > Rename File…, UGS-0060): its
+/// Open Recent item follows, keeping its place and title.
+#[tauri::command]
+pub fn recent_rename(app: AppHandle, state: State<RecentState>, folder: String, from: String, to: String) -> Result<(), String> {
+  let bare = !to.is_empty() && !to.starts_with('.') && !to.contains(['/', '\\']);
+  if !bare || !app.fs_scope().is_allowed(&folder) {
+    return Err(format!("not a song the app may open: {to}"));
+  }
+  let known = state.list.lock().unwrap().songs.iter().any(|s| is_song(s, &folder, &from));
+  if known {
+    update(&app, &state, |recent| rename_song(recent, &folder, &from, &to));
+  }
+  Ok(())
+}
+
+/// A song of a songbook (not one opened on its own) by its folder and file
+fn is_song(song: &RecentSong, folder: &str, filename: &str) -> bool {
+  !song.single && same_path(&song.folder, folder) && song.filename == filename
+}
+
+/// `from` becomes `to`; an older item already called `to` goes (one item per file)
+fn rename_song(recent: &mut Recent, folder: &str, from: &str, to: &str) {
+  recent.songs.retain(|s| !is_song(s, folder, to));
+  for song in recent.songs.iter_mut().filter(|s| is_song(s, folder, from)) {
+    song.filename = to.to_string();
+  }
+}
+
 #[cfg(test)]
 mod tests {
   use super::*;
+
+  #[test]
+  fn a_renamed_song_keeps_its_place() {
+    let mut recent = Recent { songbooks: vec![], songs: vec![song("a.cpm"), song("Rose.pdf"), song("c.cpm")] };
+    rename_song(&mut recent, "/Volumes/Gig/songs/", "Rose.pdf", "Rose - Bette Midler.pdf");
+    let names: Vec<&str> = recent.songs.iter().map(|s| s.filename.as_str()).collect();
+    assert_eq!(names, ["a.cpm", "Rose - Bette Midler.pdf", "c.cpm"]);
+    assert_eq!(recent.songs[1].title, "Rose.pdf", "the title stays");
+  }
+
+  #[test]
+  fn a_song_opened_on_its_own_is_not_renamed() {
+    let mut single = song("Rose.pdf");
+    single.single = true;
+    let mut recent = Recent { songbooks: vec![], songs: vec![single] };
+    rename_song(&mut recent, "/Volumes/Gig/songs", "Rose.pdf", "Tulip.pdf");
+    assert_eq!(recent.songs[0].filename, "Rose.pdf");
+  }
 
   fn song(filename: &str) -> RecentSong {
     RecentSong { folder: "/Volumes/Gig/songs".into(), filename: filename.into(), title: filename.into(), single: false }
