@@ -265,6 +265,21 @@ main > * {
   color: inherit;
 }
 
+/* a button in the status line that reads like a link ("Search all songs.") */
+.linkBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #7a2e0e;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.linkBtn:hover {
+  color: #b3471a;
+}
+
 .status.isError {
   color: #b3261e;
 }
