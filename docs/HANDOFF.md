@@ -27,8 +27,8 @@ So in a new session, first ask how testers are getting on and what they've repor
   - Print… (Cmd+P).
   - File names follow titles: saving a song whose title or artist changed renames its file, never over another.
 - **Unsaved changes:** "Edited" in the window title. Closing the window or quitting asks Save & … / Discard Edits / Continue Editing; Quit asks each song window in turn. Save says where it saved ("Saved x.cpm in Beach Party").
-- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch.
-- **Menus:** File, Edit, View, Window and Help, laid out per OS. The editor keeps its own controls.
+- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch; Songsheet: the editor's old Options menu (chord brackets, one column, diagram order, common chords), applied to open songs as it changes (UGS-0053).
+- **Menus:** File, Edit, View, Window and Help, laid out per OS. The editor keeps its own controls, except Options (now Settings > Songsheet); Studio changes the editor only through its hooks (DECISIONS.md "Studio and the editor: hooks only").
 - **Look:** the Song-a-Matic's faux-wood look on the app's own pages and dialogs (`web/css/wood.css`).
 
 - **Installing (Phase 5):** a universal Mac `.dmg` (macOS 11 or later), signed with the owner's Developer ID and notarized, and an unsigned Windows NSIS `.exe` (SmartScreen: More info > Run anyway). The icon is the Maestro Saurus on a cream tile. Double-clicking a `.cpm` opens it in Studio; other ChordPro extensions list Studio under Open With.
