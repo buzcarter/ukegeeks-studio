@@ -6,6 +6,7 @@
  * The open folder is remembered per window for this run of the app
  * (sessionStorage). File > Open Recent lists recent songs (src-tauri/src/recent.rs).
  */
+import { isPdf, pdfUri } from './pdf-songs.js';
 import { ALL_EXTENSIONS, songExtensions } from './app-settings.js';
 import { folderName, splitPath } from './paths.js';
 import { SongRepository } from './songs.js';
@@ -107,10 +108,11 @@ export async function openSongWindow(path, url) {
   }
 }
 
-/** Opens a song of a songbook in its own window. */
+/** Opens a song of a songbook in its own window: the editor, or for a PDF song pdf.html. */
 export function openSongbookSong(folder, filename) {
   const songbook = openSongbook(folder);
-  return openSongWindow(songbook.pathFor(filename), songbook.songUri(filename));
+  const url = isPdf(filename) ? pdfUri(folder, filename) : songbook.songUri(filename);
+  return openSongWindow(songbook.pathFor(filename), url);
 }
 
 /** Opens a song on its own (File > Open…) in its own window. */

@@ -4,7 +4,7 @@ One backlog for every UkeGeeks repo (Studio, the song editor, Song Formatter, th
 
 An item's branch is `feature/ugs-NNNN_short-name` (or `bugfix/ugs-NNNN_…`), in whichever repo the work lands. Its PR updates this file (Doing → Done, with the PR number). The why behind the choices is in [DECISIONS.md](DECISIONS.md); the bigger phases in [ROADMAP.md](ROADMAP.md).
 
-The next free number is **UGS-0056**.
+The next free number is **UGS-0059**.
 
 ## Doing
 
@@ -28,6 +28,8 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 - Set lists (after Favorites, UGS-0018): named lists of songs from any songbook, in an order of the player's own ("Tuesday jam", "Open mic"), in the sidebar under Favorites. `favorites.json` already keeps lists; this adds making, renaming and reordering them.
 - Phase 3: add a song from a pasted songsheet.
 - Phase 4: make the songbook (one PDF), and a Songbook menu with it.
+- **UGS-0057** (studio): PDF songs through pdf.js (Mozilla's PDF reader, Apache-2.0, about 2–3 MB) instead of the web view's own viewer: the same on every platform (Android's web view shows no PDFs at all), search inside PDFs made from text (scanned ones have none: say only their titles are searched), and titles and artists from the PDF's own metadata when its file name has none. After UGS-0056; about 1.5–2 days.
+- **UGS-0058** (studio; with Phase 4): PDF songs in the songbook PDF beside the ChordPro ones, merged with a PDF library (pdf-lib in JavaScript, or lopdf in Rust). About a day on top of Phase 4.
 - **UGS-0055** (editor, studio; with Phase 4): paper size and orientation, portrait or landscape, as one setting for the on-screen sheet, Print and the songbook PDF. On screen it's two more of the editor's `paper` widths (landscape Letter and A4) and a choice in Settings > Songsheet. Printing is the real work: the print CSS has to ask for the orientation (`@page { size: landscape }`), and the Mac's WebKit and Windows' WebView2 need checking, so the screen never shows landscape while the printout comes out portrait. Until then, landscape is the Print dialog's choice.
 - Phase 5, after the first beta (UGS-0048): signing and notarizing in GitHub Actions (certificates as secrets) instead of on the owner's Mac; Windows signing (scope the Microsoft Store first, since the owner has done Microsoft's identity check; Azure Trusted Signing is the other route); Tauri's updater.
 - Phase 6: iPad, with toolbar buttons for what the menus do.
@@ -36,6 +38,7 @@ The editor is Buz's again (2026-11-11), so its items are ordered here with Studi
 
 | ID | Repos | What | PR |
 |---|---|---|---|
+| UGS-0056 | studio | Songbooks of ChordPro and PDF songs (step 1 of 3; UGS-0057 and UGS-0058 are the rest). PDF songs are listed in songbooks, All Songs and Favorites with a "PDF" tag, merged in by title; their titles and artists come from the file name, read as Settings names files ("Title - Artist.pdf"); search finds them by title and artist. Opening one shows it in its own window (pdf.html) in the web view's own PDF viewer, with a bar to star it, show its songbook and open it in the system's PDF app (also File > Print…). Settings > Song files has a `.pdf` box (on by default). Not for PDFs: editing, transposing, Songsheet options, Open Recent, opening from Finder | this PR |
 | UGS-0054 | editor, studio | Editor 2.2.0: toolbar menus open under their buttons (they had fixed positions, so with 2.1.0's `toolbar` option the menus after a hidden item pointed at nothing; the unused `.hasSongbookLink` positions are gone), and `toolbar: { logo: false }`. Studio moves to 2.2.0 and leaves out the "Uke Geeks Song-a-Matic" title | song-editor#36, this PR |
 | UGS-0053 | editor, studio | The editor's Options move to Settings. Editor 2.1.0 adds opt-in hooks: `editor.setOptions()`, a `singleColumn` option (ignore `{column_break}`) and `mount()`'s `toolbar` option; it also releases UGS-0042. Studio moves to 2.1.0, adds Settings > Songsheet (page width, the window's by default: no paper edge; hide chord brackets, one column, diagrams A to Z, no diagrams for common chords and their list; kept as `songsheet` in settings.json, named as the editor's options), applies it when a song opens and to open songs when it changes, and leaves out the toolbar's Options and "?" (its links move to the Help menu). [DECISIONS.md](DECISIONS.md) "Studio and the editor: hooks only" lists every hook Studio uses and what it means for iPad and Android | song-editor#35, this PR |
 | UGS-0052 | studio | Library polish: the song list scrolls on its own (the header, sidebar and search box stay put; the sidebar scrolls only when it overflows); a ☆ shows only while the pointer is on its song, a ★ always, both hanging in the left margin so titles line up with the search box; a search that finds nothing in a songbook or Favorites offers "Search all songs.", which selects All Songs and runs the same search; song windows lose the songbook bar in the lower right (the title names it), keeping only the few-second "Saved…" message | this PR |

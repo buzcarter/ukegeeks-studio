@@ -39,6 +39,7 @@ import { makeEntry, markWords, searchSongs } from './lib/search.js';
 import {
   checkAccess, getFolder, onSongsChanged, openSongbook, openSongbookSong, openSongFile, pickSongFile, setFolder,
 } from './lib/songbook.js';
+import { isPdf, pdfSongs, pdfTitle } from './lib/pdf-songs.js';
 import { filenameToTitle, fixLeadingArticle, parseSong } from './lib/songs.js';
 import { errorMessage, onEvent, tauri } from './lib/tauri.js';
 import { showContextMenu } from './ui/context-menu.js';
@@ -87,6 +88,18 @@ function savedView() {
 
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
 const byTitleThenSongbook = (a, b) => collator.compare(a.title, b.title) || collator.compare(a.songbook, b.songbook);
+/**
+ * A songbook's ChordPro songs (in SongRepository's order) with its PDF songs merged in
+ * by title. Rows for showRows(); `extra` (like the songbook's name) goes on each.
+ */
+function withPdfs(songs, pdfs, folder, extra = {}) {
+  const rows = songs.map((song) => ({
+    folder, filename: song.filename, title: song.title, details: [song.artist, song.subtitle], ...extra,
+  }));
+  if (!pdfs.length) return rows;
+  const pdfRows = pdfs.map(({ filename, title, artist }) => ({ folder, filename, title, details: [artist], ...extra }));
+  return [...rows, ...pdfRows].sort((a, b) => collator.compare(a.title, b.title));
+}
 const inLibrary = (folder) => !!folder && !!findSongbook(library, folder);
 const searching = () => searchEl.value.trim() !== '';
 const starred = (folder, filename) => isStarred(favorites, folder, filename);
@@ -193,9 +206,10 @@ async function showSongbook(folder, { quiet = false } = {}) {
   const name = `<strong title="${escapeText(folder)}">${escapeText(songbookName(library, folder))}</strong>`;
   const isCurrent = startShowing(`Reading ${name}…`, quiet);
   let songs;
+  let pdfs;
   try {
     await checkAccess(folder);
-    songs = await openSongbook(folder).getSongList();
+    [songs, pdfs] = await Promise.all([openSongbook(folder).getSongList(), pdfSongs(folder)]);
   } catch (err) {
     if (isCurrent()) {
       listEl.innerHTML = '';
@@ -204,7 +218,7 @@ async function showSongbook(folder, { quiet = false } = {}) {
     return;
   }
   if (!isCurrent()) return;
-  if (!songs.length) {
+  if (!songs.length && !pdfs.length) {
     // for example a Songbook folder: all ".cpm.txt", listed only with ".txt" on in Settings
     const listed = getSettings().songExtensions;
     const code = (exts) => exts.map((ext) => `<code>${escapeText(ext)}</code>`).join(', ');
@@ -216,10 +230,8 @@ async function showSongbook(folder, { quiet = false } = {}) {
       : `${name} has no songs (${code(listed)} files).`);
     return;
   }
-  showStatus(`${name}: ${count(songs.length, 'song')}`);
-  showRows(songs.map((song) => ({
-    folder, filename: song.filename, title: song.title, details: [song.artist, song.subtitle],
-  })));
+  showStatus(`${name}: ${count(songs.length + pdfs.length, 'song')}${pdfs.length ? ` (${pdfs.length} PDF)` : ''}`);
+  showRows(withPdfs(songs, pdfs, folder));
 }
 
 /** Song files in the folder of the types Settings doesn't list: { count, types }. */
@@ -246,6 +258,11 @@ async function showFavorites({ quiet = false } = {}) {
   }
   const entries = await Promise.all(songs.map(async ({ folder, file }) => {
     const repo = openSongbook(folder);
+    if (isPdf(file)) {
+      const found = await tauri().fs.stat(repo.pathFor(file)).then(() => true, () => false);
+      const { title, artist } = pdfTitle(file);
+      return { folder, filename: file, songbook: songbookName(library, folder), title, details: [artist], missing: !found };
+    }
     const text = await repo.read(file);
     const song = text == null ? null : parseSong(text);
     return {
@@ -273,10 +290,8 @@ async function showAllSongs({ quiet = false } = {}) {
   const perSongbook = await Promise.all(library.songbooks.map(async ({ folder, name }) => {
     try {
       await checkAccess(folder);
-      const songs = await openSongbook(folder).getSongList();
-      return songs.map((song) => ({
-        folder, songbook: name, filename: song.filename, title: song.title, details: [song.artist, song.subtitle],
-      }));
+      const [songs, pdfs] = await Promise.all([openSongbook(folder).getSongList(), pdfSongs(folder)]);
+      return withPdfs(songs, pdfs, folder, { songbook: name });
     } catch {
       return null;
     }
@@ -573,7 +588,11 @@ async function buildSongbookIndex(folder) {
       body: song.body,
     });
   }));
-  return songs.filter(Boolean);
+  // PDF songs: found by title and artist (their file names); there are no lyrics to read
+  const pdfs = (await pdfSongs(folder)).map(({ filename, title, artist }) => makeEntry({
+    folder, songbook: name, filename, title, artist, body: '',
+  }));
+  return [...songs.filter(Boolean), ...pdfs];
 }
 
 function songbookIndex(folder) {

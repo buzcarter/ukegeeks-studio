@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>UkeGeeks Studio</title>
+  <link rel="stylesheet" href="css/wood.css" />
+  <link rel="stylesheet" href="css/pdf.css" />
+</head>
+<body>
+  <!-- A PDF song (UGS-0056): the songsheet as it is, in the web view's own PDF viewer -->
+  <header class="pdfBar woodBar">
+    <button type="button" id="pdfStar" class="pdfStar" aria-pressed="false" title="Add to Favorites" aria-label="Add to Favorites">☆</button>
+    <h1 id="pdfTitle" class="pdfTitle"></h1>
+    <button type="button" id="pdfSongbook" class="woodBtn">Open Songbook</button>
+    <button type="button" id="pdfOpenApp" class="woodBtn orange" title="Opens it in your PDF app (Preview, Acrobat…), to print it or read it there">Open in PDF App</button>
+  </header>
+  <main id="pdfView" class="pdfView">
+    <p id="pdfStatus" class="pdfStatus" role="status">Opening…</p>
+  </main>
+
+  <script type="module" src="js/pdf-window.js"></script>
+</body>
+</html>
