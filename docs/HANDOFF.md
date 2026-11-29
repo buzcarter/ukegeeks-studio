@@ -27,7 +27,7 @@ So in a new session, first ask how testers are getting on and what they've repor
   - Print… (Cmd+P).
   - File names follow titles: saving a song whose title or artist changed renames its file, never over another.
 - **Unsaved changes:** "Edited" in the window title. Closing the window or quitting asks Save & … / Discard Edits / Continue Editing; Quit asks each song window in turn. Save says where it saved ("Saved x.cpm in Beach Party").
-- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch; Songsheet: the editor's old Options menu (chord brackets, one column, diagram order, common chords), applied to open songs as it changes (UGS-0053).
+- **Settings** (Cmd+,): which song file types to list, how files are named, renaming on/off, selecting the last songbook at launch; Songsheet: the editor's old Options menu (page width, the window's by default; chord brackets, one column, diagram order, common chords), applied to open songs as it changes (UGS-0053).
 - **Menus:** File, Edit, View, Window and Help, laid out per OS. The editor keeps its own controls, except Options (now Settings > Songsheet) and "?" (its links are in Help); Studio changes the editor only through its hooks (DECISIONS.md "Studio and the editor: hooks only").
 - **Look:** the Song-a-Matic's faux-wood look on the app's own pages and dialogs (`web/css/wood.css`).
 

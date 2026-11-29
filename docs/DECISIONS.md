@@ -8,7 +8,7 @@ Studio changes what the Song-a-Matic editor does only through its host API: `mou
 
 **Why:** an iPad and an Android version are coming. Those apps will mount the same editor with different choices (a touch toolbar may need items a Mac hides, and there's no menu bar to take them over). A choice made in `mount()` is one line per platform; a CSS or DOM workaround would have to be found and undone. The owner asked for this after a change to the editor's own toolbar (UGS-0039) had to be reverted.
 
-**Settings belong to the app.** Options that are about the player, not the song (brackets, columns, diagram order, common chords) live in Settings (`settings.json`, `songsheet`), named as the editor names them, so they pass to `mount()` and `setOptions()` unchanged. Settings is a web page, so the iPad and Android apps can show the same page (from a gear button rather than Cmd+,). What's about one song (Transpose) stays in the toolbar. Appearance (font size, diagram size, theme) could move the same way later.
+**Settings belong to the app.** Options that are about the player, not the song (page width, brackets, columns, diagram order, common chords) live in Settings (`settings.json`, `songsheet`), named as the editor names them, so they pass to `mount()` and `setOptions()` unchanged. Settings is a web page, so the iPad and Android apps can show the same page (from a gear button rather than Cmd+,). What's about one song (Transpose) stays in the toolbar. Appearance (font size, diagram size, theme) could move the same way later.
 
 **What Studio uses, and what it means away from the desktop.** Check here before using a new hook, and add it when you do.
 

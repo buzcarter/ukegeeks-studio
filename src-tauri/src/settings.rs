@@ -33,10 +33,12 @@ const FILE_NAMINGS: [&str; 3] = ["title-artist", "title", "artist-title"];
 const COMMON_CHORDS: &str = "A, B, C, D, E, F, G, Am";
 /// Longer than any list of chord names anyone types
 const MAX_COMMON_CHORDS: usize = 500;
+/// The editor's page widths: a sheet of paper, or the whole window
+const PAPERS: [&str; 3] = ["screen", "letter", "a4"];
 
 /// How songs are shown: the editor's Options menu, moved to Settings (UGS-0053).
-/// The defaults are the editor's (and Song Formatter's), so nothing looks different
-/// until the player changes them.
+/// The defaults are the editor's (and Song Formatter's), except `paper`: a song
+/// window fills itself rather than showing the edge of a sheet of paper.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Songsheet {
@@ -50,6 +52,8 @@ pub struct Songsheet {
   pub common_chords: String,
   /// one column, whatever the song's {column_break}s say
   pub single_column: bool,
+  /// page width, one of PAPERS: "screen" (the window's), "letter" or "a4" (a sheet's)
+  pub paper: String,
 }
 
 impl Default for Songsheet {
@@ -60,6 +64,7 @@ impl Default for Songsheet {
       ignore_common_chords: false,
       common_chords: COMMON_CHORDS.into(),
       single_column: false,
+      paper: PAPERS[0].into(),
     }
   }
 }
@@ -108,6 +113,9 @@ impl Settings {
     }
     let chords = self.songsheet.common_chords.trim();
     self.songsheet.common_chords = chords.chars().take(MAX_COMMON_CHORDS).collect();
+    if !PAPERS.contains(&self.songsheet.paper.as_str()) {
+      self.songsheet.paper = PAPERS[0].into();
+    }
     self
   }
 }
@@ -145,7 +153,7 @@ pub fn show_window(app: &AppHandle) {
   }
   let built = WebviewWindowBuilder::new(app, SETTINGS_WINDOW, WebviewUrl::App("settings.html".into()))
     .title("Settings")
-    .inner_size(520.0, 800.0)
+    .inner_size(520.0, 840.0)
     .resizable(false)
     .minimizable(false)
     .maximizable(false)
@@ -173,7 +181,7 @@ mod tests {
     let sheet = json["songsheet"].as_object().unwrap();
     let mut names: Vec<&str> = sheet.keys().map(String::as_str).collect();
     names.sort();
-    assert_eq!(names, ["commonChords", "hideChordEnclosures", "ignoreCommonChords", "singleColumn", "sortAlphabetical"]);
+    assert_eq!(names, ["commonChords", "hideChordEnclosures", "ignoreCommonChords", "paper", "singleColumn", "sortAlphabetical"]);
   }
 
   #[test]
@@ -183,5 +191,12 @@ mod tests {
     let cleaned = settings.cleaned();
     assert!(cleaned.songsheet.common_chords.starts_with("C, G"));
     assert_eq!(cleaned.songsheet.common_chords.chars().count(), MAX_COMMON_CHORDS);
+  }
+
+  #[test]
+  fn an_unknown_paper_is_the_window() {
+    let mut settings = Settings::default();
+    settings.songsheet.paper = "legal".into();
+    assert_eq!(settings.cleaned().songsheet.paper, "screen");
   }
 }

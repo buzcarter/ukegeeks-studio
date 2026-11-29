@@ -137,7 +137,7 @@
         songExtensions: ['.cpm'], reopenLastSongbook: true, fileNaming: 'title-artist', renameWithTitle: true,
         ...saved,
         songsheet: {
-          hideChordEnclosures: true, sortAlphabetical: false, ignoreCommonChords: false, commonChords: 'A, B, C, D, E, F, G, Am', singleColumn: false,
+          hideChordEnclosures: true, sortAlphabetical: false, ignoreCommonChords: false, commonChords: 'A, B, C, D, E, F, G, Am', singleColumn: false, paper: 'screen',
           ...saved.songsheet,
         },
       };

@@ -31,6 +31,11 @@
     <fieldset>
       <legend>Songsheet</legend>
       <p class="hint">How songs show in their windows, and print.</p>
+      <label>Page width <select id="paper" class="woodInput">
+        <option value="screen">The window's</option>
+        <option value="letter">US Letter (8.5 × 11 in)</option>
+        <option value="a4">A4 (21 × 29.7 cm)</option>
+      </select></label>
       <label><input type="checkbox" id="hideChordEnclosures" /> Hide chord brackets <span class="note">show <code>Am</code>, not <code>[Am]</code>, in the lyrics</span></label>
       <label><input type="checkbox" id="singleColumn" /> One column <span class="note">even when a song has <code>{column_break}</code>s</span></label>
       <label><input type="checkbox" id="sortAlphabetical" /> Sort chord diagrams A to Z <span class="note">otherwise in the order the song plays them</span></label>

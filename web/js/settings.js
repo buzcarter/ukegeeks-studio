@@ -16,6 +16,7 @@ const renameBox = document.getElementById('renameWithTitle');
 const sheetBoxes = ['hideChordEnclosures', 'singleColumn', 'sortAlphabetical', 'ignoreCommonChords']
   .map((id) => document.getElementById(id));
 const commonChordsInput = document.getElementById('commonChords');
+const paperSelect = document.getElementById('paper');
 const typeProblem = document.getElementById('songTypeProblem');
 const saveProblem = document.getElementById('saveProblem');
 
@@ -32,6 +33,7 @@ function show(settings) {
   for (const box of sheetBoxes) box.checked = settings.songsheet[box.id];
   commonChordsInput.value = settings.songsheet.commonChords;
   commonChordsInput.disabled = !settings.songsheet.ignoreCommonChords;
+  paperSelect.value = settings.songsheet.paper;
 }
 
 async function save() {
@@ -51,6 +53,7 @@ async function save() {
       songsheet: {
         ...Object.fromEntries(sheetBoxes.map((box) => [box.id, box.checked])),
         commonChords: commonChordsInput.value,
+        paper: paperSelect.value,
       },
     }));
     saveProblem.hidden = true;
@@ -62,7 +65,7 @@ async function save() {
 }
 
 // (the chord list saves when it's left or Return is pressed: its "change")
-for (const input of [...typeBoxes, reopenBox, namingSelect, renameBox, ...sheetBoxes, commonChordsInput]) {
+for (const input of [...typeBoxes, reopenBox, namingSelect, renameBox, ...sheetBoxes, commonChordsInput, paperSelect]) {
   input.addEventListener('change', save);
 }
 show(await loadSettings());

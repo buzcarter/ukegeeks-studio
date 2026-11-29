@@ -29,6 +29,7 @@ let settings = {
     ignoreCommonChords: false,
     commonChords: 'A, B, C, D, E, F, G, Am',
     singleColumn: false,
+    paper: 'screen',
   },
 };
 
